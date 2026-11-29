@@ -106,6 +106,44 @@
     background: color-mix(in oklab, var(--primary) 35%, transparent);
   }
 
+  /*
+   * Pointer cursor on everything clickable. Tailwind v4 dropped it from
+   * buttons by default; links already have it. Disabled controls show
+   * "not-allowed" instead.
+   */
+  a[href],
+  button,
+  summary,
+  select,
+  label[for],
+  [role="button"],
+  [role="link"],
+  [role="menuitem"],
+  [role="menuitemcheckbox"],
+  [role="menuitemradio"],
+  [role="option"],
+  [role="tab"],
+  [role="switch"],
+  [role="checkbox"],
+  [role="radio"],
+  input[type="checkbox"],
+  input[type="radio"],
+  input[type="file"],
+  input[type="submit"],
+  input[type="button"],
+  input[type="reset"],
+  input[type="color"],
+  input[type="range"],
+  input[type="file"]::file-selector-button {
+    cursor: pointer;
+  }
+
+  :disabled,
+  [aria-disabled="true"],
+  [data-disabled] {
+    cursor: not-allowed;
+  }
+
   :focus-visible {
     outline: 2px solid var(--ring);
     outline-offset: 2px;
@@ -258,7 +296,20 @@
   }
 }
 
+/* Community hero tech orbit (components/community/tech-orbit.tsx). Rings
+   turn one way and their logos the other, so the logos stay upright. */
+.orbit {
+  animation: orbit var(--orbit-duration, 60s) linear infinite;
+}
+
+@keyframes orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .orbit,
   .caret,
   .text-flow,
   .hero-slide {

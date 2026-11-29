@@ -9,7 +9,7 @@ export type GuardResult =
   | { pass: false; reason: "honeypot" }
   | { pass: false; reason: "rate-limited"; retryAfterSeconds: number };
 
-async function clientAddress(): Promise<string> {
+export async function clientAddress(): Promise<string> {
   const h = await headers();
   // On Vercel the first entry of x-forwarded-for is the client address.
   return h.get("x-forwarded-for")?.split(",")[0]?.trim() || h.get("x-real-ip") || "unknown";

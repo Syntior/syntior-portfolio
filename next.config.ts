@@ -4,6 +4,14 @@ import createMDX from "@next/mdx";
 const nextConfig: NextConfig = {
   poweredByHeader: false,
 
+  experimental: {
+    serverActions: {
+      // Room for consultation form uploads (4 MB of files plus form overhead).
+      // Matches Vercel's 4.5 MB request limit; see uploadLimits in validation.ts.
+      bodySizeLimit: "4.5mb",
+    },
+  },
+
   async redirects() {
     return [
       {

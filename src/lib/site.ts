@@ -47,6 +47,18 @@ function resolveSocials(): SocialLink[] {
   return candidates.filter((social) => social.href.length > 0);
 }
 
+/** Syntior's professional mailboxes on syntior.com. */
+const emails = {
+  /** General questions and new projects. */
+  info: "info@syntior.com",
+  /** Help for existing clients. */
+  support: "support@syntior.com",
+  /** Job applications and CVs. */
+  careers: "careers@syntior.com",
+  /** The developer community and join applications. */
+  community: "community@syntior.com",
+} as const;
+
 export const site = {
   name: "Syntior",
   tagline: "Building software, and the developers behind it — one project at a time.",
@@ -76,14 +88,10 @@ export const site = {
     repo: "https://github.com/Syntior/instack-portfolio",
   },
 
-  /**
-   * PLACEHOLDER: replace by setting NEXT_PUBLIC_CONTACT_EMAIL. `example.com`
-   * is reserved for documentation and can never deliver mail, so a forgotten
-   * placeholder fails safely rather than reaching a stranger.
-   */
-  // `||` so a blank value in .env counts as "not set".
-  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hello@example.com",
-  emailIsPlaceholder: !process.env.NEXT_PUBLIC_CONTACT_EMAIL,
+  /** Main public address: footer, contact page, error messages, structured data. */
+  email: emails.info,
+  /** Every Syntior mailbox, by what it is for. */
+  emails,
 
   /** Business phone: `display` is what visitors read, `href` is what their phone dials. */
   phone: {
@@ -94,13 +102,8 @@ export const site = {
   socials: resolveSocials(),
 } as const;
 
-/**
- * How to reach us when a form fails, for error messages: the email once a
- * real one is set, the phone number until then.
- */
-export const reachUs = site.emailIsPlaceholder
-  ? `call us on ${site.phone.display}`
-  : `email us at ${site.email}`;
+/** How to reach us when a form fails, for error messages. */
+export const reachUs = `email us at ${site.email}`;
 
 export type NavItem = { href: string; label: string };
 
@@ -139,6 +142,7 @@ export const footerNav: { title: string; links: NavItem[] }[] = [
       { href: "/community", label: site.community.name },
       { href: joinHref, label: "Join the community" },
       { href: "/community/how-it-works", label: "How it works" },
+      { href: "/community/terms", label: "Community terms" },
     ],
   },
 ];
@@ -158,5 +162,6 @@ export const routes: { path: string; priority: number }[] = [
   { path: "/updates", priority: 0.5 },
   { path: "/community", priority: 0.7 },
   { path: "/community/how-it-works", priority: 0.6 },
+  { path: "/community/terms", priority: 0.3 },
   { path: "/cookies", priority: 0.2 },
 ];

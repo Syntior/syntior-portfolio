@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Section } from "@/components/layout/section";
 import { SectionHeading } from "@/components/layout/section-heading";
 import { PageHeader } from "@/components/layout/page-header";
-import { ContactCta } from "@/components/sections/contact-cta";
+import { ConsultationSection } from "@/components/sections/consultation-section";
 import { FeatureCard } from "@/components/cards/feature-card";
 import { Reveal } from "@/components/motion/reveal";
 import {
@@ -121,7 +121,7 @@ export default function ServicesPage() {
         </div>
       </Section>
 
-      <ContactCta secondary={{ href: "/projects", label: "See our work" }} />
+      <ConsultationSection />
     </>
   );
 }

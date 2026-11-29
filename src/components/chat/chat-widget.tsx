@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowLeft, Home, MessageSquare, SendHorizontal, X } from "lucide-react";
 import { sendChatLead } from "@/actions/chat";
 import { LogoMark } from "@/components/brand/logo";
+import { OPEN_CHAT_EVENT } from "@/components/chat/open-chat-button";
 import { joinHref, reachUs, site } from "@/lib/site";
 import { contactSchema } from "@/lib/validation";
 import { cn } from "@/lib/utils";
@@ -123,6 +124,13 @@ export function ChatWidget() {
   useEffect(() => {
     if (open && view === "chat") inputRef.current?.focus();
   }, [open, view]);
+
+  // Lets other parts of the page (e.g. "Live chat" links) open the widget.
+  useEffect(() => {
+    const openChat = () => setOpen(true);
+    window.addEventListener(OPEN_CHAT_EVENT, openChat);
+    return () => window.removeEventListener(OPEN_CHAT_EVENT, openChat);
+  }, []);
 
   useEffect(() => {
     if (!open) return;

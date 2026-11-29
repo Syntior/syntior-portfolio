@@ -28,32 +28,49 @@ export type Project = {
 /**
  * PLACEHOLDER CONTENT
  *
- * Only the first entry (this website) is a real project. The other two are
- * stand-ins that show the layout and the remaining status types. Replace them
- * with real projects as they start, and delete `placeholder: true` when you do.
+ * The last entry (Product) is a stand-in that shows the layout for that
+ * status type. Replace it with a real product when one starts, and delete
+ * `placeholder: true` when you do.
  */
 export const projects: Project[] = [
   {
-    slug: "syntior-website",
-    name: "Syntior Website",
+    slug: "log2base2",
+    name: "Log2Base2",
     description:
-      "The site you are on. Built and maintained in the open by Syntior Community.",
-    stack: ["Next.js", "TypeScript", "Tailwind CSS", "shadcn/ui"],
-    status: "Community Project",
-    href: "https://github.com/Syntior/instack-portfolio",
-    hrefLabel: "View repository",
-    image: "/images/projects/syntior-website.webp",
+      "A visual learning platform for programming, data structures and algorithms, used by 700,000+ learners.",
+    stack: [],
+    status: "Client Project",
+    href: "https://log2base2.com/",
+    hrefLabel: "Visit website",
+    image: "/images/projects/log2base2.webp",
     imageAlt:
-      "The Syntior website home page: the headline “Building software, and the developers behind it”, a Join community button, and a terminal listing the five community levels.",
+      "The Log2Base2 home page: the headline “Grow your programming skills through visualization”, a Join for free button, and an animated Fibonacci recursion tree.",
   },
   {
-    slug: "placeholder-client",
-    name: "Client project",
+    slug: "memberstack",
+    name: "Memberstack",
     description:
-      "Stand-in for a solution delivered to an outside client by the Syntior team.",
-    stack: ["React", "Docker", "CI/CD"],
+      "Authentication, payments and gated content that drop into an existing website to power membership sites.",
+    stack: [],
     status: "Client Project",
-    placeholder: true,
+    href: "https://www.memberstack.com/",
+    hrefLabel: "Visit website",
+    image: "/images/projects/memberstack.webp",
+    imageAlt:
+      "The Memberstack home page: the headline “Launch your membership site this weekend” with Start building free and See pricing buttons.",
+  },
+  {
+    slug: "feedspace",
+    name: "Feedspace",
+    description:
+      "An AI-native platform to collect text, audio and video testimonials, import reviews, and show them everywhere.",
+    stack: [],
+    status: "Client Project",
+    href: "https://feedspace.io/",
+    hrefLabel: "Visit website",
+    image: "/images/projects/feedspace.webp",
+    imageAlt:
+      "The Feedspace home page: the headline “Collect Testimonials. Import Reviews. Show Them Everywhere.” above a preview of the Feedspace app.",
   },
   {
     slug: "placeholder-product",

@@ -3,6 +3,7 @@
 import { checkSubmission } from "@/lib/form-guards";
 import { sendNotification } from "@/lib/email";
 import { contactMessageEmail } from "@/lib/email-templates";
+import { received, saveMessage } from "@/lib/messages";
 import { reachUs } from "@/lib/site";
 import {
   contactSchema,
@@ -46,8 +47,10 @@ export async function submitContactMessage(
     };
   }
 
-  const sent = await sendNotification(contactMessageEmail(parsed.data));
-  if (!sent.ok) {
+  const saved = await saveMessage({ source: "contact", ...parsed.data });
+  const sent =
+    saved === "failed" ? { ok: false } : await sendNotification(contactMessageEmail(parsed.data));
+  if (!received(saved, sent.ok)) {
     return {
       status: "error",
       message: `We could not send your message just now. Please try again in a few minutes, or ${reachUs}.`,

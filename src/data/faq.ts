@@ -37,7 +37,7 @@ export const joinFaq: Faq[] = [
     id: "areas",
     question: "Which areas can I contribute in?",
     answer:
-      "Full-Stack, Frontend, Backend, Mobile, QA, UI/UX and DevOps. Choose the area you are most interested in today. You can explore others as you grow.",
+      "Our main tracks are Full-Stack, Frontend, Backend, Mobile, QA, UI/UX and DevOps, and the form lists many more, from AI and data to cybersecurity and design. If yours is not listed, choose Other and type it. Pick the area you are most interested in today; you can explore others as you grow.",
   },
 ];
 

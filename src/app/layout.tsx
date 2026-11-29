@@ -6,6 +6,7 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { ChatWidget } from "@/components/chat/chat-widget";
 import { CookieBanner } from "@/components/consent/cookie-banner";
+import { PublicOnly } from "@/components/layout/public-only";
 import { site } from "@/lib/site";
 
 /*
@@ -101,13 +102,18 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         <MotionProvider>
-          <SiteHeader />
+          {/* The /admin panel has its own layout, so the site chrome hides there. */}
+          <PublicOnly>
+            <SiteHeader />
+          </PublicOnly>
           <main id="main" tabIndex={-1} className="flex-1 outline-none">
             {children}
           </main>
-          <SiteFooter />
-          <ChatWidget />
-          <CookieBanner />
+          <PublicOnly>
+            <SiteFooter />
+            <ChatWidget />
+            <CookieBanner />
+          </PublicOnly>
         </MotionProvider>
       </body>
     </html>

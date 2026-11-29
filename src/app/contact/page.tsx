@@ -2,6 +2,7 @@ import { ArrowUpRight, Mail, Phone } from "lucide-react";
 import { Section } from "@/components/layout/section";
 import { PageHeader } from "@/components/layout/page-header";
 import { ContactForm } from "@/components/forms/contact-form";
+import { EmailLink } from "@/components/ui/email-link";
 import { socialIcons } from "@/components/brand/social-icons";
 import { pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
@@ -12,6 +13,14 @@ export const metadata = pageMetadata({
     "Get in touch with Syntior. Schedule a call, ask about our work, or reach us by phone and email.",
   path: "/contact",
 });
+
+/** One card per mailbox, so each kind of message reaches the right inbox. */
+const emailContacts = [
+  { label: "General & projects", address: site.emails.info },
+  { label: "Client support", address: site.emails.support },
+  { label: "Careers", address: site.emails.careers },
+  { label: "Community", address: site.emails.community },
+];
 
 const linkClass =
   "group flex items-center gap-4 rounded-xl border border-border bg-card p-4 transition-colors hover:border-primary/60";
@@ -55,20 +64,19 @@ export default function ContactPage() {
                 </a>
               </li>
 
-              {/* Shown once a real address is set (NEXT_PUBLIC_CONTACT_EMAIL). */}
-              {site.emailIsPlaceholder ? null : (
-                <li>
-                  <a href={`mailto:${site.email}`} className={linkClass}>
+              {emailContacts.map((contact) => (
+                <li key={contact.address}>
+                  <EmailLink address={contact.address} className={`${linkClass} w-full`}>
                     <Mail className="size-6 shrink-0" aria-hidden="true" />
                     <span className="min-w-0 flex-1">
-                      <span className="block font-medium">Email</span>
+                      <span className="block font-medium">{contact.label}</span>
                       <span className="block truncate text-sm text-muted-foreground">
-                        {site.email}
+                        {contact.address}
                       </span>
                     </span>
-                  </a>
+                  </EmailLink>
                 </li>
-              )}
+              ))}
 
               {site.socials.map((social) => {
                 const Icon = socialIcons[social.label];

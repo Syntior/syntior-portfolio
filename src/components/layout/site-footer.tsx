@@ -4,6 +4,7 @@ import { Container } from "@/components/layout/container";
 import { Logo } from "@/components/brand/logo";
 import { CookieSettingsButton } from "@/components/consent/cookie-banner";
 import { socialIcons } from "@/components/brand/social-icons";
+import { EmailLink } from "@/components/ui/email-link";
 import { footerNav, site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -76,18 +77,15 @@ export function SiteFooter() {
                   {site.phone.display}
                 </a>
               </li>
-              {/* Shown once a real address is set (NEXT_PUBLIC_CONTACT_EMAIL). */}
-              {site.emailIsPlaceholder ? null : (
-                <li>
-                  <a
-                    href={`mailto:${site.email}`}
-                    className={cn(linkClass, "inline-flex items-center gap-2")}
-                  >
-                    <Mail className="size-4" aria-hidden="true" />
-                    Email
-                  </a>
-                </li>
-              )}
+              <li>
+                <EmailLink
+                  address={site.email}
+                  className={cn(linkClass, "inline-flex items-center gap-2 whitespace-nowrap")}
+                >
+                  <Mail className="size-4" aria-hidden="true" />
+                  {site.email}
+                </EmailLink>
+              </li>
             </ul>
           </nav>
         </div>

@@ -66,16 +66,18 @@ export function ProjectCard({ project }: { project: Project }) {
           </p>
         </div>
 
-        <ul aria-label="Tech stack" className="flex flex-wrap gap-1.5">
-          {project.stack.map((tech) => (
-            <li
-              key={tech}
-              className="rounded-md bg-muted px-2 py-1 font-mono text-xs text-muted-foreground"
-            >
-              {tech}
-            </li>
-          ))}
-        </ul>
+        {project.stack.length > 0 ? (
+          <ul aria-label="Tech stack" className="flex flex-wrap gap-1.5">
+            {project.stack.map((tech) => (
+              <li
+                key={tech}
+                className="rounded-md bg-muted px-2 py-1 font-mono text-xs text-muted-foreground"
+              >
+                {tech}
+              </li>
+            ))}
+          </ul>
+        ) : null}
 
         <div className="mt-auto pt-1">
           {project.href ? (

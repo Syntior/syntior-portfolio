@@ -1,137 +1,77 @@
-import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { Container } from "@/components/layout/container";
 import { Section } from "@/components/layout/section";
 import { SectionHeading } from "@/components/layout/section-heading";
-import { PageHeader } from "@/components/layout/page-header";
-import { JoinForm } from "@/components/forms/join-form";
+import { JoinButton, JoinDialog } from "@/components/community/join-dialog";
 import { FaqList } from "@/components/sections/faq-list";
-import { LevelsOverview } from "@/components/sections/levels-overview";
-import { StatsStrip } from "@/components/sections/stats-strip";
 import { FeatureCard } from "@/components/cards/feature-card";
 import { Reveal } from "@/components/motion/reveal";
-import { benefits, expectations } from "@/data/community";
-import { communityStats } from "@/data/community-stats";
+import { CommunityHero } from "@/components/community/community-hero";
+import { WhoItsFor } from "@/components/community/who-its-for";
+import { CommunityLevels } from "@/components/community/community-levels";
+import { TrackPicker } from "@/components/community/track-picker";
+import { UpcomingEvents } from "@/components/community/upcoming-events";
+import { CommunityBenefits } from "@/components/community/community-benefits";
+import { expectations } from "@/data/community";
 import { joinFaq } from "@/data/faq";
 import { pageMetadata } from "@/lib/seo";
-import { site } from "@/lib/site";
 
 export const metadata = pageMetadata({
   title: "Syntior Community",
   description:
-    "Syntior Community is the developer community of Syntior. Apply to become a contributor and see what contributors get and what we expect in return.",
+    "Syntior Community is where students and developers learn by building real software with a real team: real projects, code review, and a clear five-level growth path.",
   path: "/community",
 });
 
-/** The steps after applying. No timelines or outcomes are promised. */
-const steps = [
-  {
-    title: "We review your application",
-    body: "Someone from the team reads what you send, and looks at your GitHub profile.",
-  },
-  {
-    title: "You review the Contributor Agreement",
-    body: "We share the agreement so you can read through it before you start.",
-  },
-  {
-    title: "We assign your starting level",
-    body: "You begin at the level that fits your experience, with a clear next step.",
-  },
-];
-
+/*
+ * Page flow: hero → the path (levels) →
+ * who it is for → tracks → what you get and what we expect → apply → FAQ.
+ * The application form lives in a popup (JoinDialog). It opens from the
+ * Apply buttons and track cards, and whenever the URL is /community#join,
+ * which is where every "Join community" link on the site points.
+ */
 export default function CommunityPage() {
   return (
     <>
-      <PageHeader
-        eyebrow="Community"
-        title={site.community.name}
-        description={`${site.community.name} is the developer community of Syntior: a place to learn by doing real work on real projects, alongside people who care about doing it well.`}
-      >
-        <StatsStrip stats={communityStats} />
-      </PageHeader>
+      <CommunityHero />
 
-      {/* Every "Join community" button on the site lands here (/community#join). */}
-      <Section aria-labelledby="join-heading">
-        <div className="grid gap-12 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16 [&>*]:min-w-0">
-          <div id="join">
-            <SectionHeading
-              id="join-heading"
-              eyebrow="Join"
-              title="Join the community"
-              description="Tell us a little about yourself and where you want to grow. It takes a couple of minutes."
-            />
-            <div className="mt-10">
-              <JoinForm />
-            </div>
-          </div>
+      <CommunityLevels />
 
-          <aside aria-labelledby="next-heading" className="lg:pt-1">
-            <h2
-              id="next-heading"
-              className="font-mono text-xs font-medium tracking-wider text-primary uppercase"
-            >
-              What happens next
-            </h2>
-            <ol role="list" className="mt-6 space-y-6">
-              {steps.map((step, index) => (
-                <li key={step.title} className="flex gap-4">
-                  <span
-                    aria-hidden="true"
-                    className="grid size-8 shrink-0 place-items-center rounded-full border border-border bg-card font-mono text-sm text-primary"
-                  >
-                    {index + 1}
-                  </span>
-                  <div>
-                    <h3 className="font-semibold tracking-tight">
-                      {step.title}
-                    </h3>
-                    <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                      {step.body}
-                    </p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-            <Link
-              href="/community/how-it-works"
-              className="mt-8 inline-flex items-center gap-1 rounded-sm py-2 text-sm font-medium text-primary underline-offset-4 hover:underline"
-            >
-              How the five levels work
-              <ArrowRight className="size-4" aria-hidden="true" />
-            </Link>
-          </aside>
-        </div>
-      </Section>
+      <UpcomingEvents />
 
-      <LevelsOverview />
+      <WhoItsFor />
 
-      <Section aria-labelledby="benefits-heading" bordered>
-        <SectionHeading
-          id="benefits-heading"
-          eyebrow="What contributors get"
-          title="Experience you can point to"
-          description="Learning happens on real projects, with real feedback, using the tools professional teams rely on."
-        />
+      <section aria-labelledby="tracks-heading" className="border-t border-border py-12 sm:py-16 md:py-24">
+        <Container>
+          <h2
+            id="tracks-heading"
+            className="max-w-4xl font-brand text-3xl leading-[1.12] font-medium tracking-tight text-balance sm:text-4xl lg:text-5xl"
+          >
+            Pick your track
+            <span className="text-primary">.</span>
+          </h2>
+          <p className="mt-4 max-w-2xl font-brand text-lg leading-relaxed text-foreground/80">
+            Seven areas to grow in. Choose one to start your application with it.
+          </p>
+          <TrackPicker />
+        </Container>
+      </section>
 
-        <ul role="list" className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {benefits.map((benefit, index) => (
-            <li key={benefit.title}>
-              <Reveal delay={(index % 3) * 0.08} className="h-full">
-                <FeatureCard {...benefit} />
-              </Reveal>
-            </li>
-          ))}
-        </ul>
-      </Section>
+      <CommunityBenefits />
 
-      <Section aria-labelledby="expectations-heading" bordered>
-        <SectionHeading
+      <Section aria-labelledby="expectations-heading">
+        <h2
           id="expectations-heading"
-          eyebrow="What we expect"
-          title="Serious about the work, kind to the people"
-          description="A few simple expectations keep the community useful for everyone in it."
-        />
+          className="max-w-4xl font-brand text-3xl leading-[1.12] font-medium tracking-tight text-balance sm:text-4xl lg:text-5xl"
+        >
+          Serious about the work, kind to the people
+          <span className="text-primary">.</span>
+        </h2>
+        <p className="mt-4 max-w-2xl font-brand text-lg leading-relaxed text-foreground/80">
+          A few simple house rules keep the community useful for everyone in it.
+        </p>
 
-        <ul role="list" className="mt-12 grid gap-6 md:grid-cols-3">
+        <ul role="list" className="mt-10 grid gap-6 sm:mt-14 md:grid-cols-3">
           {expectations.map((item, index) => (
             <li key={item.title}>
               <Reveal delay={index * 0.08} className="h-full">
@@ -141,6 +81,32 @@ export default function CommunityPage() {
           ))}
         </ul>
       </Section>
+
+      {/* Slim closing call to action, in the style of the home page's DiscussCta. */}
+      <section aria-labelledby="apply-heading" className="py-10 sm:py-14">
+        <Container>
+          <Reveal>
+            <div className="flex flex-col gap-6 rounded-2xl border border-border bg-card p-6 shadow-[0_10px_40px_-12px] shadow-foreground/10 sm:p-8 md:flex-row md:items-center md:justify-between md:gap-10 lg:p-10">
+              <div className="max-w-3xl">
+                <h2
+                  id="apply-heading"
+                  className="font-brand text-2xl font-semibold tracking-tight text-balance sm:text-3xl"
+                >
+                  Ready to build something real?
+                </h2>
+                <p className="mt-3 text-base leading-relaxed text-muted-foreground sm:text-lg">
+                  Applying takes a couple of minutes. We review every application, then help you
+                  find your starting level.
+                </p>
+              </div>
+              <JoinButton size="lg" className="shrink-0">
+                Apply to join
+                <ArrowRight aria-hidden="true" data-icon="inline-end" />
+              </JoinButton>
+            </div>
+          </Reveal>
+        </Container>
+      </section>
 
       <Section aria-labelledby="faq-heading" bordered>
         <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16 [&>*]:min-w-0">
@@ -153,6 +119,8 @@ export default function CommunityPage() {
           <FaqList items={joinFaq} />
         </div>
       </Section>
+
+      <JoinDialog />
     </>
   );
 }

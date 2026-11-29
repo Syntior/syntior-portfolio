@@ -55,10 +55,9 @@ Copy `.env.example` to `.env.local`. Every variable is optional for development.
 | Variable | Purpose |
 | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Public URL, no trailing slash. Used for canonical URLs, Open Graph, `sitemap.xml`, `robots.txt`. Falls back to the Vercel production domain, then `http://localhost:3000`. |
-| `NEXT_PUBLIC_CONTACT_EMAIL` | Address shown on the Contact page and footer. **Placeholder until set.** |
+| `NOTIFICATION_TO` | Optional. Sends every form submission here instead of the per-form mailboxes (handy for testing). |
 | `NEXT_PUBLIC_LINKEDIN_URL`, `NEXT_PUBLIC_X_URL`, `NEXT_PUBLIC_DISCORD_URL` | Optional social links. Only the ones you set are shown. |
 | `RESEND_API_KEY` | Resend API key. |
-| `NOTIFICATION_TO` | Where form submissions are delivered (comma-separate several). |
 | `EMAIL_FROM` | Sender, e.g. `Syntior <noreply@your-domain>`. Must be on a domain verified in Resend. |
 | `EMAIL_DRY_RUN` | Set to `true` to log emails instead of sending, in any environment. |
 
@@ -66,7 +65,7 @@ Copy `.env.example` to `.env.local`. Every variable is optional for development.
 
 1. Create a [Resend](https://resend.com) account and verify your sending domain.
 2. Create an API key.
-3. Set `RESEND_API_KEY`, `NOTIFICATION_TO` and `EMAIL_FROM`.
+3. Set `RESEND_API_KEY` and `EMAIL_FROM` (e.g. `Syntior <noreply@syntior.com>`).
 
 Both forms send **one notification email to the team** with the applicant set as `Reply-To`, so replying goes straight to them. The site does not email the applicant automatically; that avoids the form being used to send mail to arbitrary addresses.
 
@@ -201,7 +200,7 @@ The GitHub field accepts `octocat`, `@octocat` or a pasted profile URL.
 ## Deploying to Vercel
 
 1. Push the repository to GitHub and **Import Project** in Vercel. It detects Next.js automatically; no build settings are needed.
-2. Under **Settings → Environment Variables**, add the variables from `.env.example`. At minimum: `NEXT_PUBLIC_CONTACT_EMAIL`, `RESEND_API_KEY`, `NOTIFICATION_TO` and `EMAIL_FROM`.
+2. Under **Settings → Environment Variables**, add the variables from `.env.example`. At minimum: `RESEND_API_KEY` and `EMAIL_FROM`.
 3. Deploy.
 4. Add your custom domain, then set `NEXT_PUBLIC_SITE_URL` to it and redeploy so canonical URLs and the sitemap use the right address.
 
@@ -211,7 +210,7 @@ Preview deployments are automatically excluded from search engines by `robots.tx
 
 Content that is deliberately marked as placeholder and needs a real value:
 
-- [ ] **Contact email.** Set `NEXT_PUBLIC_CONTACT_EMAIL`. Until then the site shows `hello@example.com` and a visible note on the Contact page.
+- [x] **Contact emails.** info@, support@, careers@ and community@syntior.com are set in `src/lib/site.ts`. Contact, chat and consultation forms go to info@; join applications go to community@.
 - [ ] **Real community numbers (optional).** The stats strip shows structural facts about the community. Add your member and country counts in `src/data/community-stats.ts` once you have figures you can stand behind.
 - [ ] **Community member photos.** The gallery on the Community page shows placeholder tiles until you add people to `src/data/members.ts` (see "Adding community members").
 - [ ] **Projects.** The *Client project* and *Product* cards in `src/data/projects.ts` are stand-ins, marked "Placeholder" on the page. Only the Syntior Website card is real.

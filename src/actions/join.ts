@@ -1,17 +1,31 @@
 "use server";
 
+import { saveApplication } from "@/lib/applications";
 import { checkSubmission } from "@/lib/form-guards";
+import { lookupGithubUser } from "@/lib/github";
 import { sendNotification } from "@/lib/email";
 import { joinApplicationEmail } from "@/lib/email-templates";
-import { reachUs } from "@/lib/site";
+import { reachUs, site } from "@/lib/site";
 import {
+  githubLookupError,
   joinSchema,
   readFields,
   toFieldErrors,
   type FormState,
 } from "@/lib/validation";
 
-const FIELDS = ["name", "email", "github", "area", "motivation"] as const;
+const FIELDS = [
+  "name",
+  "email",
+  "phone",
+  "github",
+  "area",
+  "skills",
+  "aiTools",
+  "motivation",
+  "acknowledge",
+  "acceptTerms",
+] as const;
 
 /**
  * Server Action for the contributor application form.
@@ -52,13 +66,49 @@ export async function submitJoinApplication(
     };
   }
 
-  const sent = await sendNotification(joinApplicationEmail(parsed.data));
-  if (!sent.ok) {
+  // The browser already checked the username live, but this is the check
+  // that counts: only real, personal GitHub accounts get through.
+  const github = await lookupGithubUser(parsed.data.github);
+  if (github.status !== "found") {
     return {
       status: "error",
-      message: `We could not send your application just now. Please try again in a few minutes, or ${reachUs}.`,
+      message:
+        github.status === "unavailable"
+          ? "We couldn't reach GitHub to verify your username. Please try again in a moment."
+          : "Please check the highlighted fields and try again.",
+      fieldErrors: { github: githubLookupError(github.status) ?? "Check your GitHub username." },
       values,
     };
+  }
+
+  // GitHub's own spelling of the username, e.g. "OctoCat" not "octocat".
+  const application = { ...parsed.data, github: github.login };
+
+  // The database is the record the team works from (/admin); the email is a
+  // heads-up. The application counts as received if either one succeeds, and
+  // a database failure is never hidden behind a successful email.
+  const saved = await saveApplication(application);
+  if (saved === "failed") {
+    return {
+      status: "error",
+      message: `We could not save your application just now. Please try again in a few minutes, or ${reachUs}.`,
+      values,
+    };
+  }
+
+  const sent = await sendNotification({
+    ...joinApplicationEmail(application),
+    to: site.emails.community,
+  });
+  if (!sent.ok) {
+    if (saved !== "saved") {
+      return {
+        status: "error",
+        message: `We could not send your application just now. Please try again in a few minutes, or ${reachUs}.`,
+        values,
+      };
+    }
+    console.warn("[join] Application saved, but the notification email was not sent.");
   }
 
   return {

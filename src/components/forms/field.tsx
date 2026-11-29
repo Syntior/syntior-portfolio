@@ -20,6 +20,11 @@ type FieldProps = {
   hint?: string;
   /** Validation message. Its presence marks the control invalid. */
   error?: string;
+  /**
+   * Hide the label visually (it stays for screen readers). Use only when the
+   * control shows the same text as its placeholder.
+   */
+  hideLabel?: boolean;
   children: (control: FieldControlProps) => React.ReactNode;
 };
 
@@ -34,6 +39,7 @@ export function Field({
   required = false,
   hint,
   error,
+  hideLabel = false,
   children,
 }: FieldProps) {
   const uid = useId();
@@ -44,7 +50,7 @@ export function Field({
 
   return (
     <div className="space-y-2">
-      <Label htmlFor={id}>
+      <Label htmlFor={id} className={hideLabel ? "sr-only" : undefined}>
         {label}
         {required ? (
           <span aria-hidden="true" className="text-primary">

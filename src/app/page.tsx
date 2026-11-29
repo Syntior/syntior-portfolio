@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Section } from "@/components/layout/section";
 import { SectionHeading } from "@/components/layout/section-heading";
 import { Hero } from "@/components/sections/hero";
-import { ContactCta } from "@/components/sections/contact-cta";
+import { ConsultationSection } from "@/components/sections/consultation-section";
 import { DiscussCta } from "@/components/sections/discuss-cta";
 import { HomeFaq } from "@/components/sections/home-faq";
 import { DisciplinesGrid } from "@/components/sections/disciplines-grid";
@@ -22,6 +22,11 @@ const organizationJsonLd = {
   name: site.name,
   url: site.url,
   description: site.description,
+  email: site.email,
+  contactPoint: [
+    { "@type": "ContactPoint", contactType: "sales", email: site.emails.info, telephone: site.phone.display },
+    { "@type": "ContactPoint", contactType: "customer support", email: site.emails.support },
+  ],
   sameAs: site.socials.map((social) => social.href),
 };
 
@@ -51,7 +56,7 @@ export default function HomePage() {
             id="featured-projects-heading"
             eyebrow="Projects"
             title="What we are building"
-            description="A first look at our work. Cards marked Placeholder show where upcoming projects will appear."
+            description="A first look at our work: software we have delivered for clients."
           />
           <Button asChild variant="outline" className="self-start md:self-auto">
             <Link href="/projects">
@@ -74,7 +79,7 @@ export default function HomePage() {
 
       <HomeFaq />
 
-      <ContactCta />
+      <ConsultationSection />
     </>
   );
 }

@@ -17,8 +17,9 @@ function isActive(pathname: string, href: string) {
 
 /**
  * Desktop navigation with a full-width mega menu panel under the header, plus
- * a dimmed overlay over the page. Items with an entry in `data/mega-menu.ts`
- * open a panel on hover (mouse) or click; the rest are plain links.
+ * a dimmed overlay over the page. Every label is a link to its page. Items
+ * with an entry in `data/mega-menu.ts` also open a panel on hover (mouse) or
+ * via their chevron button (touch, keyboard).
  *
  * The panel is positioned against the sticky <header>, its nearest positioned
  * ancestor. Escape, the close button, a click outside, or following a link
@@ -77,12 +78,12 @@ export function MegaMenu({ items }: { items: NavItem[] }) {
           const active = isActive(pathname, item.href);
           const hasPanel = item.href in megaMenu;
           const open = openHref === item.href;
+          // Shared look; horizontal padding is added per element below.
           const itemClass = cn(
-            "flex h-20 items-center gap-1.5 px-2.5 font-brand text-base font-semibold text-foreground transition-colors xl:px-4 xl:text-lg 2xl:px-5",
+            "flex h-20 items-center gap-1.5 font-brand text-base font-semibold text-foreground transition-colors xl:text-lg",
             // Dark text everywhere; blue marks hover, the open panel and the current page.
             "hover:text-primary",
-            active && "text-primary",
-            open && "bg-primary/10 text-primary",
+            (active || open) && "text-primary",
           );
 
           if (!hasPanel) {
@@ -91,7 +92,7 @@ export function MegaMenu({ items }: { items: NavItem[] }) {
                 <Link
                   href={item.href}
                   aria-current={active ? "page" : undefined}
-                  className={itemClass}
+                  className={cn(itemClass, "px-2.5 xl:px-4 2xl:px-5")}
                   onPointerEnter={(event) => {
                     if (event.pointerType === "mouse") close();
                   }}
@@ -102,8 +103,30 @@ export function MegaMenu({ items }: { items: NavItem[] }) {
             );
           }
 
+          // The label is a real link to the section's page; hovering it (mouse)
+          // opens the panel. The chevron is a separate button that toggles the
+          // panel for touch and keyboard users, who cannot hover.
           return (
-            <li key={item.href}>
+            <li
+              key={item.href}
+              className={cn(
+                "flex items-center transition-colors",
+                open && "bg-primary/10",
+              )}
+              onPointerEnter={(event) => {
+                if (event.pointerType !== "mouse") return;
+                cancelClose();
+                setOpenHref(item.href);
+              }}
+            >
+              <Link
+                href={item.href}
+                aria-current={active ? "page" : undefined}
+                onClick={close}
+                className={cn(itemClass, "pr-1 pl-2.5 xl:pl-4 2xl:pl-5")}
+              >
+                {item.label}
+              </Link>
               <button
                 type="button"
                 ref={(node) => {
@@ -112,16 +135,9 @@ export function MegaMenu({ items }: { items: NavItem[] }) {
                 }}
                 aria-expanded={open}
                 aria-controls="mega-menu-panel"
-                aria-current={active ? "page" : undefined}
-                className={itemClass}
+                className={cn(itemClass, "pr-2.5 pl-0.5 xl:pr-4 2xl:pr-5")}
                 onClick={() => setOpenHref(open ? null : item.href)}
-                onPointerEnter={(event) => {
-                  if (event.pointerType !== "mouse") return;
-                  cancelClose();
-                  setOpenHref(item.href);
-                }}
               >
-                {item.label}
                 <ChevronDown
                   aria-hidden="true"
                   className={cn(
@@ -129,6 +145,9 @@ export function MegaMenu({ items }: { items: NavItem[] }) {
                     open && "rotate-180",
                   )}
                 />
+                <span className="sr-only">
+                  {open ? "Hide" : "Show"} {item.label} menu
+                </span>
               </button>
             </li>
           );

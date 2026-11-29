@@ -86,5 +86,10 @@ export function useValidatedForm(action: FormAction, schema: z.ZodType) {
     }
   }
 
-  return { state, formAction, pending, formRef, errors, onSubmit, onChange };
+  /** For custom controls that fire no change event (e.g. hidden inputs). */
+  function clearError(field: string) {
+    if (rawErrors[field]) setEdited((previous) => new Set(previous).add(field));
+  }
+
+  return { state, formAction, pending, formRef, errors, onSubmit, onChange, clearError };
 }

@@ -3,6 +3,7 @@
 import { checkSubmission } from "@/lib/form-guards";
 import { sendNotification } from "@/lib/email";
 import { contactMessageEmail } from "@/lib/email-templates";
+import { received, saveMessage } from "@/lib/messages";
 import { reachUs } from "@/lib/site";
 import { contactSchema, readFields } from "@/lib/validation";
 
@@ -33,8 +34,10 @@ export async function sendChatLead(formData: FormData): Promise<ChatLeadResult> 
     };
   }
 
-  const sent = await sendNotification(contactMessageEmail(parsed.data));
-  if (!sent.ok) {
+  const saved = await saveMessage({ source: "chat", ...parsed.data });
+  const sent =
+    saved === "failed" ? { ok: false } : await sendNotification(contactMessageEmail(parsed.data));
+  if (!received(saved, sent.ok)) {
     return {
       ok: false,
       message: `I could not send that just now. Please try again in a few minutes, or ${reachUs}.`,

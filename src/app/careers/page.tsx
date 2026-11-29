@@ -1,7 +1,7 @@
-import Link from "next/link";
 import { ArrowRight, BriefcaseBusiness, Clock, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { EmailLink } from "@/components/ui/email-link";
 import { Section } from "@/components/layout/section";
 import { SectionHeading } from "@/components/layout/section-heading";
 import { PageHeader } from "@/components/layout/page-header";
@@ -9,6 +9,7 @@ import { FeatureCard } from "@/components/cards/feature-card";
 import { Reveal } from "@/components/motion/reveal";
 import { roles, values } from "@/data/company";
 import { pageMetadata } from "@/lib/seo";
+import { site } from "@/lib/site";
 
 export const metadata = pageMetadata({
   title: "Careers",
@@ -57,11 +58,14 @@ export default function CareersPage() {
                     </p>
                   </div>
                   <Button asChild variant="outline" className="self-start md:self-auto">
-                    <Link href="/contact">
+                    <EmailLink
+                      address={site.emails.careers}
+                      subject={`Application: ${role.title}`}
+                    >
                       Apply
                       <span className="sr-only"> for {role.title}</span>
                       <ArrowRight aria-hidden="true" data-icon="inline-end" />
-                    </Link>
+                    </EmailLink>
                   </Button>
                 </Card>
               </li>
@@ -83,16 +87,23 @@ export default function CareersPage() {
                   </p>
                   <p className="mt-1 max-w-xl text-sm leading-relaxed text-muted-foreground">
                     We are not hiring for a specific role at the moment. If you
-                    think you would be a good fit, send us a message and tell
-                    us about yourself.
+                    think you would be a good fit, send your CV to{" "}
+                    <EmailLink
+                      address={site.emails.careers}
+                      subject="Job application"
+                      className="font-medium text-primary underline-offset-4 hover:underline"
+                    >
+                      {site.emails.careers}
+                    </EmailLink>{" "}
+                    and tell us about yourself.
                   </p>
                 </div>
               </div>
               <Button asChild className="self-start sm:self-auto">
-                <Link href="/contact">
-                  Get in touch
+                <EmailLink address={site.emails.careers} subject="Job application">
+                  Send your CV
                   <ArrowRight aria-hidden="true" data-icon="inline-end" />
-                </Link>
+                </EmailLink>
               </Button>
             </div>
           </Reveal>
