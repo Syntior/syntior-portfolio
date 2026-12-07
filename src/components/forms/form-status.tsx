@@ -1,23 +1,10 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { CircleAlert, CircleCheck } from "lucide-react";
+import { CircleCheck } from "lucide-react";
 
-/** Form-level error banner. `role="alert"` makes screen readers announce it. */
-export function FormError({ message }: { message: string }) {
-  return (
-    <div
-      role="alert"
-      className="flex items-start gap-3 rounded-lg border border-destructive/50 bg-destructive/10 p-4 text-sm"
-    >
-      <CircleAlert
-        className="mt-0.5 size-4 shrink-0 text-destructive"
-        aria-hidden="true"
-      />
-      <p>{message}</p>
-    </div>
-  );
-}
+// Form-level errors are not shown here: they appear as a top-right
+// notification (useActionNotification in "@/lib/notify"). See DESIGN.md.
 
 type FormSuccessProps = {
   title: string;

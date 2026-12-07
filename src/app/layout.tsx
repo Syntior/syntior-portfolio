@@ -7,6 +7,7 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { ChatWidget } from "@/components/chat/chat-widget";
 import { CookieBanner } from "@/components/consent/cookie-banner";
 import { PublicOnly } from "@/components/layout/public-only";
+import { Toaster } from "@/components/ui/toaster";
 import { site } from "@/lib/site";
 
 /*
@@ -115,6 +116,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <CookieBanner />
           </PublicOnly>
         </MotionProvider>
+        {/* Notifications: top-right on every page. See DESIGN.md. */}
+        <Toaster />
       </body>
     </html>
   );

@@ -112,6 +112,7 @@ export default async function ServicePage({
               <div className="mt-6">
                 <ContactForm
                   subject={`${name} project`}
+                  origin="service"
                   messageLabel="Tell us about your needs"
                   submitLabel="Start your project"
                 />

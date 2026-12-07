@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { useActionNotification } from "@/lib/notify";
 import {
   INTERVIEW_TIME_ZONE_LABEL,
   interviewEmailParagraphs,
@@ -37,6 +38,7 @@ export function InterviewEmailCard({ id, name, email, when, lastSent, sender, fr
   const [subject, setSubject] = useState(when ? interviewEmailSubject(when) : "");
   const [location, setLocation] = useState("");
   const [note, setNote] = useState("");
+  useActionNotification(state);
 
   const preview = when ? interviewEmailParagraphs({ name, when, location, note, sender }) : [];
 
@@ -59,7 +61,7 @@ export function InterviewEmailCard({ id, name, email, when, lastSent, sender, fr
           </p>
           <p className="mt-3 text-sm">
             {lastSent ? (
-              <span className="inline-flex items-center gap-1.5 text-[#15803d]">
+              <span className="inline-flex items-center gap-1.5 text-success">
                 <CircleCheck aria-hidden="true" className="size-4" />
                 Last sent {lastSent}
               </span>
@@ -67,11 +69,6 @@ export function InterviewEmailCard({ id, name, email, when, lastSent, sender, fr
               <span className="text-muted-foreground">Not sent yet.</span>
             )}
           </p>
-          {state.status === "success" && !open ? (
-            <p role="status" className="mt-2 text-sm font-medium text-[#15803d]">
-              {state.message}
-            </p>
-          ) : null}
 
           <Dialog.Root open={open} onOpenChange={setOpen}>
             <Dialog.Trigger asChild>
@@ -127,18 +124,6 @@ export function InterviewEmailCard({ id, name, email, when, lastSent, sender, fr
                         onChange={(event) => setNote(event.target.value)}
                       />
                     </div>
-
-                    {state.status === "error" ? (
-                      <p role="alert" className="rounded-lg border border-destructive/50 bg-destructive/10 p-3 text-sm">
-                        {state.message}
-                      </p>
-                    ) : null}
-                    {state.status === "success" ? (
-                      <p role="status" className="flex items-start gap-2 rounded-lg border border-[#15803d]/40 bg-[#15803d]/10 p-3 text-sm">
-                        <CircleCheck aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-[#15803d]" />
-                        {state.message}
-                      </p>
-                    ) : null}
 
                     <div className="flex flex-wrap gap-3">
                       <Button type="submit" disabled={pending}>

@@ -10,6 +10,8 @@ type EmailLinkProps = Omit<React.ComponentProps<"button">, "type"> & {
   address: string;
   /** Optional subject line, filled in for the visitor. */
   subject?: string;
+  /** Which edge of the trigger the menu lines up with. "end" for buttons on the right. */
+  align?: "start" | "end";
 };
 
 /**
@@ -20,7 +22,14 @@ type EmailLinkProps = Omit<React.ComponentProps<"button">, "type"> & {
  * set up. Many people only use Gmail or Outlook in the browser, and for them a
  * `mailto:` click does nothing, so we offer those directly too.
  */
-export function EmailLink({ address, subject, className, children, ...props }: EmailLinkProps) {
+export function EmailLink({
+  address,
+  subject,
+  align = "start",
+  className,
+  children,
+  ...props
+}: EmailLinkProps) {
   const [copied, setCopied] = React.useState(false);
 
   const to = encodeURIComponent(address);
@@ -66,7 +75,7 @@ export function EmailLink({ address, subject, className, children, ...props }: E
 
       <DropdownMenu.Portal>
         <DropdownMenu.Content
-          align="start"
+          align={align}
           sideOffset={6}
           collisionPadding={16}
           className="z-50 min-w-52 rounded-lg border border-border bg-popover p-1 text-popover-foreground shadow-lg"

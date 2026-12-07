@@ -1,13 +1,14 @@
 "use client";
 
 import { useActionState, useState } from "react";
-import { CircleCheck, Save } from "lucide-react";
+import { Save } from "lucide-react";
 import { updateApplicationAction, type AdminFormState } from "@/actions/admin";
 import { Button } from "@/components/ui/button";
 import { InterviewPicker } from "@/components/admin/interview-picker";
 import { Label } from "@/components/ui/label";
 import { NativeSelect } from "@/components/ui/native-select";
 import { Textarea } from "@/components/ui/textarea";
+import { useActionNotification } from "@/lib/notify";
 
 type ReviewFormProps = {
   id: string;
@@ -28,6 +29,7 @@ export function ReviewForm({ id, status, interviewAt, notes, statuses }: ReviewF
   const [statusValue, setStatusValue] = useState(status);
   const [interviewValue, setInterviewValue] = useState(interviewAt);
   const [notesValue, setNotesValue] = useState(notes);
+  useActionNotification(state);
 
   return (
     <form action={action} className="space-y-5">
@@ -83,16 +85,6 @@ export function ReviewForm({ id, status, interviewAt, notes, statuses }: ReviewF
           <Save aria-hidden="true" data-icon="inline-start" />
           {pending ? "Saving…" : "Save review"}
         </Button>
-        <p aria-live="polite" className="text-sm">
-          {state.status === "success" ? (
-            <span className="inline-flex items-center gap-1.5 font-medium text-[#15803d]">
-              <CircleCheck aria-hidden="true" className="size-4" />
-              {state.message}
-            </span>
-          ) : state.status === "error" ? (
-            <span className="font-medium text-destructive">{state.message}</span>
-          ) : null}
-        </p>
       </div>
     </form>
   );

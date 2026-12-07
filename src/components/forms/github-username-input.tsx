@@ -28,7 +28,7 @@ function avatarAt(url: string, size: number) {
 }
 
 /** Matches the green of the QA discipline tile on the home page; AA on white. */
-const VERIFIED_GREEN = "text-[#15803d]";
+const VERIFIED_GREEN = "text-success";
 
 type GithubUsernameInputProps = FieldControlProps & {
   defaultValue?: string;

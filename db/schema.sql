@@ -33,13 +33,15 @@ alter table applications add column if not exists interview_email_sent_by text;
 create index if not exists applications_created_at_idx on applications (created_at desc);
 create index if not exists applications_status_idx on applications (status);
 
--- Messages from clients: the contact form, the chat bot and the
--- consultation form. Attachments are NOT stored here (they would fill the
--- database); only their file names, while the files arrive by email.
+-- Messages from clients: the contact page, the "Get expert help" forms on
+-- technology and service pages, the chat bot and the consultation form.
+-- Attachments are NOT stored here (they would fill the database); only their
+-- file names, while the files arrive by email.
 create table if not exists messages (
   id              uuid primary key default gen_random_uuid(),
   created_at      timestamptz not null default now(),
-  source          text not null check (source in ('contact', 'chat', 'consultation')),
+  source          text not null
+                  check (source in ('contact', 'technology', 'service', 'chat', 'consultation')),
 
   name            text not null,
   email           text not null,
@@ -57,6 +59,12 @@ create table if not exists messages (
   notes           text not null default '',
   updated_at      timestamptz not null default now()
 );
+
+-- Databases made before the technology and service sources existed: widen
+-- the allowed sources. Safe to run again.
+alter table messages drop constraint if exists messages_source_check;
+alter table messages add constraint messages_source_check
+  check (source in ('contact', 'technology', 'service', 'chat', 'consultation'));
 
 create index if not exists messages_created_at_idx on messages (created_at desc);
 create index if not exists messages_status_idx on messages (status);

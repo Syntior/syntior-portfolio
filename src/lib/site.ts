@@ -99,8 +99,46 @@ export const site = {
     href: "tel:+923173182668",
   },
 
+  /**
+   * Syntior's offices, in display order (Germany first). Shown in the footer
+   * and on the Contact page, and used in the search-engine data.
+   */
+  offices: [
+    {
+      country: "Germany",
+      countryCode: "DE",
+      phone: { display: "+49 163 6862326", href: "tel:+491636862326" },
+      street: "Am Borsigturm 35",
+      area: "",
+      postalCode: "13509",
+      city: "Berlin-Reinickendorf",
+    },
+    {
+      country: "Pakistan",
+      countryCode: "PK",
+      phone: { display: "+92 317 3182668", href: "tel:+923173182668" },
+      street: "Jami Commercial",
+      area: "DHA Phase 7",
+      postalCode: "",
+      city: "Karachi",
+    },
+  ],
+
   socials: resolveSocials(),
 } as const;
+
+export type Office = (typeof site.offices)[number];
+
+/** The line after the street: "13509 Berlin-Reinickendorf" or "DHA Phase 7, Karachi". */
+export function officeLocality(office: Office): string {
+  const town = [office.postalCode, office.city].filter(Boolean).join(" ");
+  return [office.area, town].filter(Boolean).join(", ");
+}
+
+/** An office's address on one line, e.g. "Am Borsigturm 35, 13509 Berlin-Reinickendorf". */
+export function officeAddress(office: Office): string {
+  return `${office.street}, ${officeLocality(office)}`;
+}
 
 /** How to reach us when a form fails, for error messages. */
 export const reachUs = `email us at ${site.email}`;
@@ -108,10 +146,11 @@ export const reachUs = `email us at ${site.email}`;
 export type NavItem = { href: string; label: string };
 
 /**
- * Where every "Join community" button leads: the application form, which lives
- * on the Community page. (The old /join address redirects here.)
+ * Where every "Join community" button leads, and the link to share with
+ * students: the Community page with the application form open. (/join and the
+ * older /community#join lead here too.)
  */
-export const joinHref = "/community#join";
+export const joinHref = "/community/join";
 
 /** Primary navigation. "Contact us" is rendered separately as the header CTA. */
 export const primaryNav: NavItem[] = [

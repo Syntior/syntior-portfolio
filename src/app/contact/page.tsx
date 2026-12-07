@@ -1,11 +1,11 @@
-import { ArrowUpRight, Mail, Phone } from "lucide-react";
+import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 import { Section } from "@/components/layout/section";
 import { PageHeader } from "@/components/layout/page-header";
 import { ContactForm } from "@/components/forms/contact-form";
 import { EmailLink } from "@/components/ui/email-link";
 import { socialIcons } from "@/components/brand/social-icons";
 import { pageMetadata } from "@/lib/seo";
-import { site } from "@/lib/site";
+import { officeAddress, site } from "@/lib/site";
 
 export const metadata = pageMetadata({
   title: "Contact",
@@ -52,17 +52,23 @@ export default function ContactPage() {
             </h2>
 
             <ul role="list" className="mt-6 space-y-3">
-              <li>
-                <a href={site.phone.href} className={linkClass}>
-                  <Phone className="size-6 shrink-0" aria-hidden="true" />
-                  <span className="min-w-0 flex-1">
-                    <span className="block font-medium">Phone</span>
-                    <span className="block truncate text-sm text-muted-foreground">
-                      {site.phone.display}
+              {site.offices.map((office) => (
+                <li key={office.country}>
+                  <a href={office.phone.href} className={linkClass}>
+                    <Phone className="size-6 shrink-0" aria-hidden="true" />
+                    <span className="min-w-0 flex-1">
+                      <span className="block font-medium">{office.country}</span>
+                      <span className="block truncate text-sm text-muted-foreground">
+                        {office.phone.display}
+                      </span>
+                      <span className="mt-0.5 flex items-start gap-1.5 text-sm text-muted-foreground">
+                        <MapPin className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
+                        {officeAddress(office)}
+                      </span>
                     </span>
-                  </span>
-                </a>
-              </li>
+                  </a>
+                </li>
+              ))}
 
               {emailContacts.map((contact) => (
                 <li key={contact.address}>

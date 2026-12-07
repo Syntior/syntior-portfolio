@@ -118,7 +118,7 @@ export default async function AdminDatabasePage() {
                 </p>
               </div>
               <p
-                className={`inline-flex items-center gap-1.5 text-sm font-medium ${cloudinaryReady ? "text-[#15803d]" : "text-amber-700"}`}
+                className={`inline-flex items-center gap-1.5 text-sm font-medium ${cloudinaryReady ? "text-success" : "text-warning"}`}
               >
                 {cloudinaryReady ? (
                   <CircleCheck aria-hidden="true" className="size-4" />

@@ -1,11 +1,12 @@
 "use client";
 
 import { useActionState, useState } from "react";
-import { CircleCheck, Eye, EyeOff, KeyRound } from "lucide-react";
+import { Eye, EyeOff, KeyRound } from "lucide-react";
 import { changePasswordAction, type AdminFormState } from "@/actions/admin";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { useActionNotification } from "@/lib/notify";
 import { MIN_PASSWORD_LENGTH } from "@/lib/validation";
 
 const initial: AdminFormState = { status: "idle" };
@@ -14,24 +15,10 @@ export function ChangePasswordForm() {
   const [state, action, pending] = useActionState(changePasswordAction, initial);
   const [show, setShow] = useState(false);
   const type = show ? "text" : "password";
+  useActionNotification(state);
 
   return (
     <form action={action} className="space-y-5">
-      {state.status === "error" && state.message ? (
-        <p role="alert" className="rounded-lg border border-destructive/50 bg-destructive/10 p-3 text-sm">
-          {state.message}
-        </p>
-      ) : null}
-      {state.status === "success" && state.message ? (
-        <p
-          role="status"
-          className="flex items-start gap-2 rounded-lg border border-[#15803d]/40 bg-[#15803d]/10 p-3 text-sm"
-        >
-          <CircleCheck aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-[#15803d]" />
-          {state.message}
-        </p>
-      ) : null}
-
       <div className="space-y-2">
         <Label htmlFor="pw-current">Current password</Label>
         <Input id="pw-current" name="current" type={type} autoComplete="current-password" required />

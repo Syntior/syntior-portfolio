@@ -47,9 +47,16 @@ export async function submitContactMessage(
     };
   }
 
-  const saved = await saveMessage({ source: "contact", ...parsed.data });
+  // Forms on technology and service pages say where they are; anything else
+  // is the contact page.
+  const origin = formData.get("origin");
+  const source = origin === "technology" || origin === "service" ? origin : "contact";
+
+  const saved = await saveMessage({ source, ...parsed.data });
   const sent =
-    saved === "failed" ? { ok: false } : await sendNotification(contactMessageEmail(parsed.data));
+    saved === "failed"
+      ? { ok: false }
+      : await sendNotification(contactMessageEmail(parsed.data, source));
   if (!received(saved, sent.ok)) {
     return {
       status: "error",

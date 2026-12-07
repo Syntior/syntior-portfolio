@@ -4,6 +4,7 @@ import { AdminPageHeader } from "@/components/admin/admin-page-header";
 import { InterviewEmailCard } from "@/components/admin/interview-email-card";
 import { ReviewForm } from "@/components/admin/review-form";
 import { StatusBadge } from "@/components/admin/status-badge";
+import { EmailLink } from "@/components/ui/email-link";
 import { requireAdmin } from "@/lib/admin-auth";
 import {
   applicationStatuses,
@@ -33,9 +34,9 @@ export default async function AdminApplicationPage({ params }: Props) {
     {
       label: "Email",
       value: (
-        <a href={`mailto:${application.email}`} className="text-primary hover:underline">
+        <EmailLink address={application.email} className="text-primary hover:underline">
           {application.email}
-        </a>
+        </EmailLink>
       ),
     },
     {

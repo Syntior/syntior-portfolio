@@ -15,10 +15,10 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
-        // The application form now lives on the Community page. Keeps old
-        // links and bookmarks working. Temporary (307) so it is easy to change.
+        // Short link to the application form (the Community page with the
+        // form open). Temporary (307) so it is easy to change.
         source: "/join",
-        destination: "/community#join",
+        destination: "/community/join",
         permanent: false,
       },
       {

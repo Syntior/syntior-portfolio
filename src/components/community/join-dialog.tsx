@@ -11,7 +11,16 @@ import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 const OPEN_EVENT = "syntior:open-join";
+/** The shareable address of the open form (see `joinHref`). */
+const JOIN_PATH = "/community/join";
+/** Older links: /community#join still opens the form. */
 const HASH = "#join";
+
+/** Shows `path` in the address bar without a navigation (keeps ?query). */
+function showAddress(path: string) {
+  if (window.location.pathname === path && !window.location.hash) return;
+  window.history.replaceState(window.history.state, "", path + window.location.search);
+}
 
 /** Opens the join popup from anywhere on the Community page, optionally with a track chosen. */
 export function openJoinDialog(area?: string) {
@@ -37,27 +46,31 @@ export function JoinButton({
   );
 }
 
-/** Is this link the site-wide "/community#join" link (see `joinHref`)? */
+/** Is this a "Join community" link: /community/join, or the older /community#join? */
 function isJoinLink(anchor: HTMLAnchorElement) {
   const url = new URL(anchor.href, window.location.href);
-  return url.origin === window.location.origin && url.pathname === "/community" && url.hash === HASH;
+  if (url.origin !== window.location.origin) return false;
+  return url.pathname === JOIN_PATH || (url.pathname === "/community" && url.hash === HASH);
 }
 
 /**
  * The community application form, in a popup over the Community page.
  *
- * It opens from the page's "Apply" buttons and track cards, and also whenever
- * the URL is /community#join, so every "Join community" link elsewhere on the
- * site (footer, menu, chat, CTAs) still works.
+ * It opens from the page's "Apply" buttons and track cards, and is already
+ * open on /community/join, the address to share with students. While it is
+ * open the address bar shows /community/join; closing it shows /community.
+ * Every "Join community" link elsewhere on the site (footer, menu, chat,
+ * CTAs) points to /community/join.
  */
-export function JoinDialog() {
-  const [open, setOpen] = useState(false);
+export function JoinDialog({ openOnLoad = false }: { openOnLoad?: boolean }) {
+  const [open, setOpen] = useState(openOnLoad);
   const [area, setArea] = useState<string | undefined>();
 
   useEffect(() => {
     function show(nextArea?: string) {
       setArea(nextArea);
       setOpen(true);
+      showAddress(JOIN_PATH);
     }
 
     function onOpenEvent(event: Event) {
@@ -92,10 +105,8 @@ export function JoinDialog() {
 
   function onOpenChange(next: boolean) {
     setOpen(next);
-    // Drop "#join" on close, so a refresh does not reopen the popup.
-    if (!next && window.location.hash === HASH) {
-      window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search);
-    }
+    // Back to /community on close, so a refresh does not reopen the popup.
+    if (!next) showAddress("/community");
   }
 
   return (

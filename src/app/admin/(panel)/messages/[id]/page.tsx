@@ -1,9 +1,10 @@
 import { notFound } from "next/navigation";
-import { Download, Mail, Paperclip, Phone } from "lucide-react";
+import { ChevronDown, Download, Mail, Paperclip, Phone } from "lucide-react";
 import { AdminCard, AdminPageHeader } from "@/components/admin/admin-page-header";
 import { MessageReviewForm } from "@/components/admin/message-review-form";
 import { StatusBadge } from "@/components/admin/status-badge";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { EmailLink } from "@/components/ui/email-link";
 import { requireAdmin } from "@/lib/admin-auth";
 import { formatDateTime } from "@/lib/admin-applications";
 import { getMessage, listMessageFiles, messageStatuses, sourceLabel } from "@/lib/admin-messages";
@@ -22,9 +23,7 @@ export default async function AdminMessagePage({ params }: Props) {
   const [message, files] = await Promise.all([getMessage(id), listMessageFiles(id)]);
   if (!message) notFound();
 
-  const replySubject = encodeURIComponent(
-    `Re: ${message.subject || `Your ${sourceLabel(message.source).toLowerCase()} message to Syntior`}`,
-  );
+  const replySubject = `Re: ${message.subject || "Your message to Syntior"}`;
   const details: { label: string; value: React.ReactNode }[] = [
     { label: "From", value: message.name },
     { label: "Email", value: message.email },
@@ -50,12 +49,18 @@ export default async function AdminMessagePage({ params }: Props) {
         }
         actions={
           <>
-            <Button asChild>
-              <a href={`mailto:${message.email}?subject=${replySubject}`}>
-                <Mail aria-hidden="true" data-icon="inline-start" />
-                Reply by email
-              </a>
-            </Button>
+            {/* A menu (Gmail, Outlook, email app, copy), not a bare mailto: link,
+                which does nothing on a computer without an email app set up. */}
+            <EmailLink
+              address={message.email}
+              subject={replySubject}
+              align="end"
+              className={buttonVariants()}
+            >
+              <Mail aria-hidden="true" data-icon="inline-start" />
+              Reply by email
+              <ChevronDown aria-hidden="true" data-icon="inline-end" />
+            </EmailLink>
             {message.phone ? (
               <Button asChild variant="outline">
                 <a href={`tel:${message.phone.replace(/[^\d+]/g, "")}`}>

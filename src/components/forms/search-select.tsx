@@ -55,6 +55,24 @@ const listClass =
   "absolute z-20 mt-1 max-h-60 w-full overflow-y-auto rounded-lg border border-border bg-popover p-1 text-sm shadow-lg";
 const optionClass =
   "flex w-full cursor-pointer items-center gap-2 rounded-md px-3 py-2 text-left";
+/** The "Other (type your own)" row: pinned to the bottom, so it shows without scrolling. */
+const otherRowClass =
+  "sticky bottom-0 mt-1 border-t border-border bg-popover font-medium text-primary";
+
+/** The tick box shown in front of every listed option. */
+function TickBox({ checked }: { checked: boolean }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={cn(
+        "grid size-4 shrink-0 place-items-center rounded-sm border",
+        checked ? "border-primary bg-primary text-primary-foreground" : "border-input",
+      )}
+    >
+      {checked ? <Check className="size-3" strokeWidth={3} /> : null}
+    </span>
+  );
+}
 
 /* ── Single choice, with "Other" ─────────────────────────────────────────── */
 
@@ -91,21 +109,31 @@ export function SearchSelect({
     () => options.filter((option) => matches(option, query)),
     [options, query],
   );
+  // What was typed in the search, offered as its own entry when it is not listed.
+  const typed = query.trim().slice(0, 60);
+  const canAddTyped =
+    typed.length > 0 && !options.some((option) => option.toLowerCase() === typed.toLowerCase());
   // "Other" is always the last row, whatever the search.
-  const rows = [...filtered, OTHER];
+  const rows = [...filtered, ...(canAddTyped ? [`${OTHER}${typed}`] : []), OTHER];
   const box = useCombobox(rows.length);
 
   function choose(index: number) {
     const next = rows[index];
-    setValue(next);
     box.setOpen(false);
     setQueryState("");
     onValueChange?.();
+    if (next.startsWith(OTHER) && next !== OTHER) {
+      // A typed entry: keep it in the "Other" box, where it can still be edited.
+      setValue(OTHER);
+      setOtherText(next.slice(OTHER.length));
+      return;
+    }
+    setValue(next);
     if (next === OTHER) window.setTimeout(() => otherRef.current?.focus(), 0);
   }
 
   const submitted = value === OTHER ? otherText.trim() : value;
-  const shown = value === OTHER ? "Other" : value;
+  const shown = value === OTHER ? otherText.trim() || "Other" : value;
 
   return (
     <div className="space-y-2">
@@ -147,39 +175,45 @@ export function SearchSelect({
 
         {box.open ? (
           <ul id={listId} role="listbox" className={listClass}>
-            {rows.map((row, index) => (
-              <li
-                key={row}
-                id={`${listId}-${index}`}
-                role="option"
-                aria-selected={row === value}
-                onMouseDown={(event) => {
-                  event.preventDefault();
-                  choose(index);
-                }}
-                onMouseEnter={() => box.setActive(index)}
-                className={cn(
-                  optionClass,
-                  index === box.active && "bg-accent",
-                  row === OTHER && "mt-1 border-t border-border font-medium text-primary",
-                )}
-              >
-                {row === OTHER ? (
-                  <>
-                    <Plus aria-hidden="true" className="size-4" />
-                    Other (type your own)
-                  </>
-                ) : (
-                  <>
-                    <Check
-                      aria-hidden="true"
-                      className={cn("size-4 text-primary", row !== value && "invisible")}
-                    />
-                    {row}
-                  </>
-                )}
-              </li>
-            ))}
+            {rows.map((row, index) => {
+              const custom = row.startsWith(OTHER) && row !== OTHER;
+              return (
+                <li
+                  key={row}
+                  id={`${listId}-${index}`}
+                  role="option"
+                  aria-selected={row === value}
+                  onMouseDown={(event) => {
+                    event.preventDefault();
+                    choose(index);
+                  }}
+                  onMouseEnter={() => box.setActive(index)}
+                  className={cn(
+                    optionClass,
+                    row === OTHER && otherRowClass,
+                    custom && "font-medium text-primary",
+                    index === box.active && "bg-accent",
+                  )}
+                >
+                  {row === OTHER ? (
+                    <>
+                      <Plus aria-hidden="true" className="size-4" />
+                      Other (type your own)
+                    </>
+                  ) : custom ? (
+                    <>
+                      <Plus aria-hidden="true" className="size-4" />
+                      Add “{row.slice(OTHER.length)}”
+                    </>
+                  ) : (
+                    <>
+                      <TickBox checked={row === value} />
+                      {row}
+                    </>
+                  )}
+                </li>
+              );
+            })}
           </ul>
         ) : null}
       </div>
@@ -391,11 +425,7 @@ export function MultiSearchSelect({
                       choose(index);
                     }}
                     onMouseEnter={() => box.setActive(index)}
-                    className={cn(
-                      optionClass,
-                      "mt-1 border-t border-border font-medium text-primary",
-                      index === box.active && "bg-accent",
-                    )}
+                    className={cn(optionClass, otherRowClass, index === box.active && "bg-accent")}
                   >
                     <Plus aria-hidden="true" className="size-4" />
                     Other (type your own)
@@ -425,15 +455,7 @@ export function MultiSearchSelect({
                   {custom ? (
                     <Plus aria-hidden="true" className="size-4 text-primary" />
                   ) : (
-                    <span
-                      aria-hidden="true"
-                      className={cn(
-                        "grid size-4 shrink-0 place-items-center rounded-sm border",
-                        checked ? "border-primary bg-primary text-primary-foreground" : "border-input",
-                      )}
-                    >
-                      {checked ? <Check className="size-3" strokeWidth={3} /> : null}
-                    </span>
+                    <TickBox checked={checked} />
                   )}
                   {custom ? `Add “${row.slice(OTHER.length)}”` : row}
                 </li>

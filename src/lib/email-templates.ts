@@ -74,14 +74,25 @@ export function joinApplicationEmail(data: JoinInput): EmailMessage {
   };
 }
 
-export function contactMessageEmail(data: ContactInput): EmailMessage {
+/** Where a contact-form message was sent from, for the email's subject line. */
+const contactOrigins = {
+  contact: { prefix: "Website contact", heading: "New contact message" },
+  technology: { prefix: "Technology page", heading: "New message from a technology page" },
+  service: { prefix: "Service page", heading: "New message from a service page" },
+} as const;
+
+export function contactMessageEmail(
+  data: ContactInput,
+  origin: keyof typeof contactOrigins = "contact",
+): EmailMessage {
   const subject = data.subject ? oneLine(data.subject) : "New message";
+  const { prefix, heading } = contactOrigins[origin];
 
   return {
-    subject: `Website contact: ${subject}`,
+    subject: `${prefix}: ${subject}`,
     replyTo: data.email,
     text: [
-      "New contact message",
+      heading,
       "",
       `Name:     ${oneLine(data.name)}`,
       `Email:    ${data.email}`,
@@ -90,7 +101,7 @@ export function contactMessageEmail(data: ContactInput): EmailMessage {
       data.message,
     ].join("\n"),
     html: wrap(
-      "New contact message",
+      heading,
       row("Name", data.name) + row("Email", data.email) + row("Subject", subject),
       data.message,
     ),

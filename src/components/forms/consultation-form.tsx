@@ -6,7 +6,8 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Field } from "@/components/forms/field";
 import { FileDrop } from "@/components/forms/file-drop";
-import { FormError, FormSuccess } from "@/components/forms/form-status";
+import { FormSuccess } from "@/components/forms/form-status";
+import { useActionNotification } from "@/lib/notify";
 import { Honeypot } from "@/components/forms/honeypot";
 import { SubmitButton } from "@/components/forms/submit-button";
 import { useValidatedForm } from "@/components/forms/use-validated-form";
@@ -20,6 +21,8 @@ export function ConsultationForm() {
   const uid = useId();
   const { state, formAction, pending, formRef, errors, onSubmit, onChange } =
     useValidatedForm(submitConsultation, consultationSchema);
+  // Form-level errors show top-right; field errors stay under their fields.
+  useActionNotification(state, { success: false });
 
   if (state.status === "success") {
     const firstName = state.values?.name?.split(" ")[0];
@@ -59,10 +62,6 @@ export function ConsultationForm() {
       aria-label="Consultation request"
       className="relative space-y-6"
     >
-      {state.status === "error" && state.message ? (
-        <FormError message={state.message} />
-      ) : null}
-
       <Field
         name="message"
         label="How can we help you?"

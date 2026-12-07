@@ -4,7 +4,8 @@ import { submitContactMessage } from "@/actions/contact";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Field } from "@/components/forms/field";
-import { FormError, FormSuccess } from "@/components/forms/form-status";
+import { FormSuccess } from "@/components/forms/form-status";
+import { useActionNotification } from "@/lib/notify";
 import { Honeypot } from "@/components/forms/honeypot";
 import { SubmitButton } from "@/components/forms/submit-button";
 import { useValidatedForm } from "@/components/forms/use-validated-form";
@@ -16,18 +17,23 @@ type ContactFormProps = {
    * subject field (it is sent hidden with this value instead).
    */
   subject?: string;
+  /** Which kind of page the form sits on, so /admin files the message there. */
+  origin?: "technology" | "service";
   messageLabel?: string;
   submitLabel?: string;
 };
 
 export function ContactForm({
   subject,
+  origin,
   messageLabel = "Message",
   submitLabel = "Send message",
 }: ContactFormProps = {}) {
   const compact = subject !== undefined;
   const { state, formAction, pending, formRef, errors, onSubmit, onChange } =
     useValidatedForm(submitContactMessage, contactSchema);
+  // Form-level errors show top-right; field errors stay under their fields.
+  useActionNotification(state, { success: false });
 
   if (state.status === "success") {
     const firstName = state.values?.name?.split(" ")[0];
@@ -64,10 +70,6 @@ export function ContactForm({
       aria-label="Contact form"
       className={compact ? "relative space-y-5" : "relative space-y-6"}
     >
-      {state.status === "error" && state.message ? (
-        <FormError message={state.message} />
-      ) : null}
-
       <div className={compact ? "grid gap-5" : "grid gap-6 sm:grid-cols-2"}>
         <Field name="name" label="Name" required error={errors.name}>
           {(control) => (
@@ -119,6 +121,8 @@ export function ContactForm({
           />
         )}
       </Field>
+
+      {origin ? <input type="hidden" name="origin" value={origin} /> : null}
 
       <Honeypot />
 

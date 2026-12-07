@@ -1,17 +1,22 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { DropdownMenu } from "radix-ui";
 import {
   Bell,
+  BriefcaseBusiness,
+  CalendarCheck,
+  Cpu,
   Database,
   Inbox,
   KeyRound,
   LayoutDashboard,
   LogOut,
+  Mail,
   Menu,
+  MessageCircle,
   Search,
   Users,
   type LucideIcon,
@@ -22,17 +27,41 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
 
-type NavItem = { href: string; label: string; icon: LucideIcon; badge?: number };
+type NavItem = {
+  href: string;
+  label: string;
+  icon: LucideIcon;
+  badge?: number;
+  /** Custom "is this the current page" check, when the href prefix is not enough. */
+  match?: (pathname: string) => boolean;
+};
 type NavGroup = { title?: string; items: NavItem[] };
 
 type AdminShellProps = {
   admin: { name: string; email: string };
   newApplications: number;
   newMessages: number;
+  /** One sidebar link per message source, with its unread count. */
+  messageSources: { value: string; label: string; newCount: number }[];
   children: React.ReactNode;
 };
 
-function isActive(pathname: string, href: string) {
+const sourceIcons: Record<string, LucideIcon> = {
+  contact: Mail,
+  technology: Cpu,
+  service: BriefcaseBusiness,
+  chat: MessageCircle,
+  consultation: CalendarCheck,
+};
+
+/** "All messages" covers the list and every single message, but not the source pages. */
+const isAllMessages = (pathname: string) =>
+  pathname === "/admin/messages" ||
+  (pathname.startsWith("/admin/messages/") && !pathname.startsWith("/admin/messages/source/"));
+
+function isActive(pathname: string, item: NavItem) {
+  if (item.match) return item.match(pathname);
+  const { href } = item;
   return href === "/admin" ? pathname === "/admin" : pathname === href || pathname.startsWith(`${href}/`);
 }
 
@@ -50,7 +79,7 @@ function SidebarNav({ groups, onNavigate }: { groups: NavGroup[]; onNavigate?: (
           ) : null}
           <ul role="list" className="space-y-0.5">
             {group.items.map((item) => {
-              const active = isActive(pathname, item.href);
+              const active = isActive(pathname, item);
               return (
                 <li key={item.href}>
                   <Link
@@ -88,8 +117,15 @@ function SidebarNav({ groups, onNavigate }: { groups: NavGroup[]; onNavigate?: (
  * left sidebar. Full screen; the public site's header and footer are hidden
  * on /admin (see PublicOnly).
  */
-export function AdminShell({ admin, newApplications, newMessages, children }: AdminShellProps) {
+export function AdminShell({
+  admin,
+  newApplications,
+  newMessages,
+  messageSources,
+  children,
+}: AdminShellProps) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const logoutFormRef = useRef<HTMLFormElement>(null);
   const unread = newApplications + newMessages;
 
   const groups: NavGroup[] = [
@@ -100,7 +136,21 @@ export function AdminShell({ admin, newApplications, newMessages, children }: Ad
     },
     {
       title: "Clients",
-      items: [{ href: "/admin/messages", label: "Messages", icon: Inbox, badge: newMessages }],
+      items: [
+        {
+          href: "/admin/messages",
+          label: "All messages",
+          icon: Inbox,
+          badge: newMessages,
+          match: isAllMessages,
+        },
+        ...messageSources.map((source) => ({
+          href: `/admin/messages/source/${source.value}`,
+          label: source.label,
+          icon: sourceIcons[source.value] ?? Inbox,
+          badge: source.newCount,
+        })),
+      ],
     },
     {
       title: "System",
@@ -177,7 +227,7 @@ export function AdminShell({ admin, newApplications, newMessages, children }: Ad
             </span>
           </Link>
 
-          <form id="admin-logout" action={logoutAction} />
+          <form ref={logoutFormRef} action={logoutAction} />
           <DropdownMenu.Root modal={false}>
             <DropdownMenu.Trigger asChild>
               <button
@@ -208,15 +258,14 @@ export function AdminShell({ admin, newApplications, newMessages, children }: Ad
                     Change password
                   </Link>
                 </DropdownMenu.Item>
-                <DropdownMenu.Item asChild>
-                  <button
-                    type="submit"
-                    form="admin-logout"
-                    className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-left text-sm outline-none data-[highlighted]:bg-accent"
-                  >
-                    <LogOut aria-hidden="true" className="size-4 text-muted-foreground" />
-                    Sign out
-                  </button>
+                {/* Submit from onSelect: the menu closes (and unmounts this item)
+                    before a native click would reach a submit button. */}
+                <DropdownMenu.Item
+                  onSelect={() => logoutFormRef.current?.requestSubmit()}
+                  className="flex w-full cursor-default items-center gap-2 rounded-md px-3 py-2 text-left text-sm outline-none data-[highlighted]:bg-accent"
+                >
+                  <LogOut aria-hidden="true" className="size-4 text-muted-foreground" />
+                  Sign out
                 </DropdownMenu.Item>
               </DropdownMenu.Content>
             </DropdownMenu.Portal>

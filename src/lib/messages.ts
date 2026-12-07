@@ -3,7 +3,7 @@ import { sql } from "@/lib/db";
 import type { SaveResult } from "@/lib/applications";
 import type { StoredFile } from "@/lib/cloudinary";
 
-export type MessageSource = "contact" | "chat" | "consultation";
+export type MessageSource = "contact" | "technology" | "service" | "chat" | "consultation";
 
 export type NewMessage = {
   source: MessageSource;

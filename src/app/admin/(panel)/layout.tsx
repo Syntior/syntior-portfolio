@@ -1,7 +1,7 @@
 import { AdminShell } from "@/components/admin/admin-shell";
 import { requireAdmin } from "@/lib/admin-auth";
 import { countByStatus } from "@/lib/admin-applications";
-import { countMessagesByStatus } from "@/lib/admin-messages";
+import { countNewMessagesBySource, messageSources } from "@/lib/admin-messages";
 
 /**
  * Every page inside the admin panel: signed-in team members only. Pages also
@@ -9,13 +9,22 @@ import { countMessagesByStatus } from "@/lib/admin-messages";
  */
 export default async function AdminPanelLayout({ children }: { children: React.ReactNode }) {
   const admin = await requireAdmin();
-  const [applications, messages] = await Promise.all([countByStatus(), countMessagesByStatus()]);
+  const [applications, newBySource] = await Promise.all([
+    countByStatus(),
+    countNewMessagesBySource(),
+  ]);
+  const newMessages = Object.values(newBySource).reduce((sum, count) => sum + count, 0);
 
   return (
     <AdminShell
       admin={{ name: admin.name, email: admin.email }}
       newApplications={applications.new ?? 0}
-      newMessages={messages.new ?? 0}
+      newMessages={newMessages}
+      messageSources={messageSources.map((item) => ({
+        value: item.value,
+        label: item.label,
+        newCount: newBySource[item.value] ?? 0,
+      }))}
     >
       {children}
     </AdminShell>

@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { Mail, Phone } from "lucide-react";
+import { Mail, MapPin, Phone } from "lucide-react";
 import { Container } from "@/components/layout/container";
 import { Logo } from "@/components/brand/logo";
 import { CookieSettingsButton } from "@/components/consent/cookie-banner";
 import { socialIcons } from "@/components/brand/social-icons";
 import { EmailLink } from "@/components/ui/email-link";
-import { footerNav, site } from "@/lib/site";
+import { footerNav, officeLocality, site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 const linkClass =
@@ -63,20 +63,33 @@ export function SiteFooter() {
             </nav>
           ))}
 
-          <nav aria-label="Connect">
+          <nav aria-label="Connect" className="col-span-2 md:col-span-1">
             <h2 className="font-mono text-xs font-medium tracking-wider text-white uppercase">
               Connect
             </h2>
-            <ul className="mt-3 space-y-1 lg:mt-4 lg:space-y-3">
-              <li>
-                <a
-                  href={site.phone.href}
-                  className={cn(linkClass, "inline-flex items-center gap-2 whitespace-nowrap")}
-                >
-                  <Phone className="size-4" aria-hidden="true" />
-                  {site.phone.display}
-                </a>
-              </li>
+            <ul className="mt-3 space-y-5 lg:mt-4">
+              {site.offices.map((office) => (
+                <li key={office.country}>
+                  <p className="text-xs font-semibold tracking-wider text-white/60 uppercase">
+                    {office.country}
+                  </p>
+                  <a
+                    href={office.phone.href}
+                    className={cn(linkClass, "mt-1 inline-flex items-center gap-2 whitespace-nowrap")}
+                  >
+                    <Phone className="size-4 shrink-0" aria-hidden="true" />
+                    {office.phone.display}
+                  </a>
+                  <address className="mt-1 flex items-start gap-2 text-sm leading-relaxed text-white/70 not-italic">
+                    <MapPin className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+                    <span>
+                      {office.street},
+                      <br />
+                      {officeLocality(office)}
+                    </span>
+                  </address>
+                </li>
+              ))}
               <li>
                 <EmailLink
                   address={site.email}

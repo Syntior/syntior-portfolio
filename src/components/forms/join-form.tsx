@@ -8,7 +8,8 @@ import { Textarea } from "@/components/ui/textarea";
 import { Field } from "@/components/forms/field";
 import { MultiSearchSelect, SearchSelect } from "@/components/forms/search-select";
 import { AI_TOOLS_NONE, aiToolOptions, areaOptions, skillOptions } from "@/data/join-options";
-import { FormError, FormSuccess } from "@/components/forms/form-status";
+import { FormSuccess } from "@/components/forms/form-status";
+import { useActionNotification } from "@/lib/notify";
 import { Honeypot } from "@/components/forms/honeypot";
 import { SubmitButton } from "@/components/forms/submit-button";
 import { useValidatedForm } from "@/components/forms/use-validated-form";
@@ -74,6 +75,8 @@ type JoinFormProps = {
 export function JoinForm({ defaultArea }: JoinFormProps = {}) {
   const { state, formAction, pending, formRef, errors, onSubmit, onChange, clearError } =
     useValidatedForm(submitJoinApplication, joinSchema);
+  // Form-level errors show top-right; field errors stay under their fields.
+  useActionNotification(state, { success: false });
   const [github, setGithub] = useState<GithubCheck>({ status: "idle" });
   const [githubBlocked, setGithubBlocked] = useState<string | null>(null);
 
@@ -160,10 +163,6 @@ export function JoinForm({ defaultArea }: JoinFormProps = {}) {
       aria-label="Contributor application"
       className="relative space-y-6"
     >
-      {state.status === "error" && state.message ? (
-        <FormError message={state.message} />
-      ) : null}
-
       <div className="grid gap-6 sm:grid-cols-2">
         <Field name="name" label="Name" required error={errors.name}>
           {(control) => (
@@ -232,7 +231,7 @@ export function JoinForm({ defaultArea }: JoinFormProps = {}) {
               <SearchSelect
                 {...control}
                 options={areaOptions}
-                placeholder="Search areas…"
+                placeholder="Search areas, or type your own…"
                 otherLabel="Type your area of interest"
                 defaultValue={values.area ?? (defaultArea ? interestLabel(defaultArea) : "")}
                 onValueChange={() => clearError("area")}

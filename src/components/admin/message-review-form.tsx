@@ -1,12 +1,13 @@
 "use client";
 
 import { useActionState, useEffect, useRef, useState } from "react";
-import { CircleCheck, Save } from "lucide-react";
+import { Save } from "lucide-react";
 import { markMessageReadAction, updateMessageAction, type AdminFormState } from "@/actions/admin";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { NativeSelect } from "@/components/ui/native-select";
 import { Textarea } from "@/components/ui/textarea";
+import { useActionNotification } from "@/lib/notify";
 
 type Props = {
   id: string;
@@ -23,6 +24,7 @@ export function MessageReviewForm({ id, status, notes, statuses }: Props) {
   const [statusValue, setStatusValue] = useState(status === "new" ? "read" : status);
   const [notesValue, setNotesValue] = useState(notes);
   const marked = useRef(false);
+  useActionNotification(state);
 
   // Opening a new message counts as reading it (once).
   useEffect(() => {
@@ -73,16 +75,6 @@ export function MessageReviewForm({ id, status, notes, statuses }: Props) {
           <Save aria-hidden="true" data-icon="inline-start" />
           {pending ? "Saving…" : "Save"}
         </Button>
-        <p aria-live="polite" className="text-sm">
-          {state.status === "success" ? (
-            <span className="inline-flex items-center gap-1.5 font-medium text-[#15803d]">
-              <CircleCheck aria-hidden="true" className="size-4" />
-              {state.message}
-            </span>
-          ) : state.status === "error" ? (
-            <span className="font-medium text-destructive">{state.message}</span>
-          ) : null}
-        </p>
       </div>
     </form>
   );

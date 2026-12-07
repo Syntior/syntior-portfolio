@@ -1,18 +1,20 @@
 "use client";
 
 import { useActionState } from "react";
-import { CircleCheck, Trash2 } from "lucide-react";
+import { Trash2 } from "lucide-react";
 import { cleanupAction, type AdminFormState } from "@/actions/admin";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { NativeSelect } from "@/components/ui/native-select";
+import { useActionNotification } from "@/lib/notify";
 
 const initial: AdminFormState = { status: "idle" };
 
 /** Deletes old archived messages or rejected applications, after typing DELETE. */
 export function CleanupForm() {
   const [state, action, pending] = useActionState(cleanupAction, initial);
+  useActionNotification(state);
 
   return (
     <form action={action} className="space-y-4">
@@ -45,16 +47,6 @@ export function CleanupForm() {
           <Trash2 aria-hidden="true" data-icon="inline-start" />
           {pending ? "Deleting…" : "Delete old records"}
         </Button>
-        <p aria-live="polite" className="text-sm">
-          {state.status === "success" ? (
-            <span className="inline-flex items-center gap-1.5 font-medium text-[#15803d]">
-              <CircleCheck aria-hidden="true" className="size-4" />
-              {state.message}
-            </span>
-          ) : state.status === "error" ? (
-            <span className="font-medium text-destructive">{state.message}</span>
-          ) : null}
-        </p>
       </div>
     </form>
   );

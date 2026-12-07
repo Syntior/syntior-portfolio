@@ -124,6 +124,7 @@ export default async function TechnologyPage({
               <div className="mt-6">
                 <ContactForm
                   subject={`${displayName} project`}
+                  origin="technology"
                   messageLabel="Tell us about your needs"
                   submitLabel="Start your project"
                 />

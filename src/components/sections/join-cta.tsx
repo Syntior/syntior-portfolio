@@ -8,7 +8,7 @@ type JoinCtaProps = {
 
 /**
  * Closing call to action for the community pages. The primary button opens
- * the join popup on the Community page (/community#join). The Community page
+ * the join popup on the Community page (/community/join). The Community page
  * has its own Apply buttons, so do not render this there.
  */
 export function JoinCta({

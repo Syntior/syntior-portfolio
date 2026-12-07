@@ -9,17 +9,38 @@ export const messageStatuses = [
   { value: "archived", label: "Archived" },
 ] as const;
 
+/** Where client messages come from. Each one has its own page in the sidebar. */
 export const messageSources = [
-  { value: "contact", label: "Contact form" },
-  { value: "chat", label: "Chat" },
-  { value: "consultation", label: "Consultation" },
+  {
+    value: "contact",
+    label: "Contact form",
+    description: "Messages sent from the Contact page.",
+  },
+  {
+    value: "technology",
+    label: "Technology pages",
+    description: "“Get expert help” forms on the technology pages. The subject names the technology.",
+  },
+  {
+    value: "service",
+    label: "Service pages",
+    description: "“Get expert help” forms on the service pages. The subject names the service.",
+  },
+  { value: "chat", label: "Chat", description: "Messages left in the website chat." },
+  {
+    value: "consultation",
+    label: "Consultation",
+    description: "Requests from the consultation form, with any files the client attached.",
+  },
 ] as const;
 
 export type MessageStatus = (typeof messageStatuses)[number]["value"];
+export type MessageSourceValue = (typeof messageSources)[number]["value"];
 
 export const isMessageStatus = (value: string): value is MessageStatus =>
   messageStatuses.some((item) => item.value === value);
-const isSource = (value: string) => messageSources.some((item) => item.value === value);
+export const isSource = (value: string): value is MessageSourceValue =>
+  messageSources.some((item) => item.value === value);
 
 export function sourceLabel(source: string) {
   return messageSources.find((item) => item.value === source)?.label ?? source;
@@ -72,10 +93,25 @@ export async function listMessages({
   return rows as Message[];
 }
 
-export async function countMessagesByStatus(): Promise<Record<string, number>> {
+/** Messages per status, for every source or just one. */
+export async function countMessagesByStatus(source = ""): Promise<Record<string, number>> {
   if (!sql) return {};
-  const rows = await sql`select status, count(*)::int as count from messages group by status`;
+  const sourceFilter = isSource(source) ? source : null;
+  const rows = await sql`
+    select status, count(*)::int as count from messages
+    where (${sourceFilter}::text is null or source = ${sourceFilter})
+    group by status
+  `;
   return Object.fromEntries(rows.map((row) => [row.status as string, row.count as number]));
+}
+
+/** Unread ("new") messages per source, for the sidebar badges. */
+export async function countNewMessagesBySource(): Promise<Record<string, number>> {
+  if (!sql) return {};
+  const rows = await sql`
+    select source, count(*)::int as count from messages where status = 'new' group by source
+  `;
+  return Object.fromEntries(rows.map((row) => [row.source as string, row.count as number]));
 }
 
 export async function getMessage(id: string): Promise<Message | null> {

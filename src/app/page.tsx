@@ -23,8 +23,21 @@ const organizationJsonLd = {
   url: site.url,
   description: site.description,
   email: site.email,
+  address: site.offices.map((office) => ({
+    "@type": "PostalAddress",
+    streetAddress: [office.street, office.area].filter(Boolean).join(", "),
+    ...(office.postalCode ? { postalCode: office.postalCode } : {}),
+    addressLocality: office.city,
+    addressCountry: office.countryCode,
+  })),
   contactPoint: [
-    { "@type": "ContactPoint", contactType: "sales", email: site.emails.info, telephone: site.phone.display },
+    ...site.offices.map((office) => ({
+      "@type": "ContactPoint",
+      contactType: "sales",
+      email: site.emails.info,
+      telephone: office.phone.display,
+      areaServed: office.countryCode,
+    })),
     { "@type": "ContactPoint", contactType: "customer support", email: site.emails.support },
   ],
   sameAs: site.socials.map((social) => social.href),
