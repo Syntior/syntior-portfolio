@@ -144,7 +144,7 @@ export function PostCard({ post, featured = false }: { post: PostSummary; featur
         <p
           className={cn(
             "mt-2 leading-relaxed text-muted-foreground",
-            featured ? "text-base sm:text-lg" : "line-clamp-3 text-sm sm:text-[0.9375rem]",
+            featured ? "text-base sm:text-lg" : "line-clamp-3 text-sm",
           )}
         >
           {post.summary}

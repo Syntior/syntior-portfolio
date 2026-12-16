@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { ChevronDown, Download, Mail, Paperclip, Phone } from "lucide-react";
+import { ChevronDown, Download, Eye, Mail, Paperclip, Phone } from "lucide-react";
 import { AdminCard, AdminPageHeader } from "@/components/admin/admin-page-header";
 import { MessageReviewForm } from "@/components/admin/message-review-form";
 import { StatusBadge } from "@/components/admin/status-badge";
@@ -8,6 +8,7 @@ import { EmailLink } from "@/components/ui/email-link";
 import { requireAdmin } from "@/lib/admin-auth";
 import { formatDateTime } from "@/lib/admin-applications";
 import { getMessage, listMessageFiles, messageStatuses, sourceLabel } from "@/lib/admin-messages";
+import { viewableInBrowser } from "@/lib/cloudinary";
 import { formatBytes } from "@/lib/admin-stats";
 
 export const metadata = { title: "Message" };
@@ -89,18 +90,29 @@ export default async function AdminMessagePage({ params }: Props) {
                         <span className="block truncate text-sm font-medium">{file.original_name}</span>
                         <span className="block text-xs text-muted-foreground">{formatBytes(file.bytes)}</span>
                       </span>
-                      <Button asChild variant="outline" size="sm">
-                        <a href={`/admin/files/${file.id}`} target="_blank" rel="noopener noreferrer">
-                          <Download aria-hidden="true" data-icon="inline-start" />
-                          Download
-                          <span className="sr-only"> {file.original_name} (opens in a new tab)</span>
-                        </a>
-                      </Button>
+                      <div className="flex shrink-0 gap-2">
+                        {viewableInBrowser(file.original_name) ? (
+                          <Button asChild variant="outline" size="sm">
+                            <a href={`/admin/files/${file.id}?view=1`} target="_blank" rel="noopener noreferrer">
+                              <Eye aria-hidden="true" data-icon="inline-start" />
+                              View
+                              <span className="sr-only"> {file.original_name} (opens in a new tab)</span>
+                            </a>
+                          </Button>
+                        ) : null}
+                        <Button asChild variant="outline" size="sm">
+                          <a href={`/admin/files/${file.id}`} download>
+                            <Download aria-hidden="true" data-icon="inline-start" />
+                            Download
+                            <span className="sr-only"> {file.original_name}</span>
+                          </a>
+                        </Button>
+                      </div>
                     </li>
                   ))}
                 </ul>
                 <p className="mt-2 text-xs text-muted-foreground">
-                  Stored privately on Cloudinary. Download links work for 5 minutes and only for signed-in team members.
+                  Stored privately on Cloudinary. View and download links work for 5 minutes and only for signed-in team members. PDFs, images and text files open in the browser; other files download.
                 </p>
               </div>
             ) : message.attachments.length > 0 ? (

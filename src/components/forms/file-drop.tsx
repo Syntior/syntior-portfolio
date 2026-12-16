@@ -135,7 +135,7 @@ export function FileDrop({ name, error }: FileDropProps) {
           {files.map((file) => (
             <li
               key={`${file.name}-${file.size}-${file.lastModified}`}
-              className="flex items-center gap-2 rounded-md bg-muted px-3 py-1.5 text-sm"
+              className="flex items-center gap-2 rounded-sm bg-muted px-3 py-1.5 text-sm"
             >
               <FileText className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
               <span className="min-w-0 flex-1 truncate">{file.name}</span>

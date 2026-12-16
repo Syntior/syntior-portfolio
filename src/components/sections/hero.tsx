@@ -45,7 +45,7 @@ export function Hero() {
         <Reveal immediate>
           <h1
             id="hero-heading"
-            className="mx-auto max-w-4xl font-brand text-[2rem] leading-[1.15] font-medium tracking-tight text-balance sm:text-5xl sm:leading-[1.12] lg:text-6xl"
+            className="mx-auto max-w-4xl font-brand text-4xl leading-heading font-medium tracking-tight text-balance sm:text-5xl lg:text-6xl"
           >
             Turn your roadmap into production-ready software.
           </h1>
@@ -55,7 +55,7 @@ export function Hero() {
           </p>
           <TypedIndustries />
           <div className="mt-8 flex justify-center sm:mt-10">
-            <Button asChild size="lg" className="font-brand">
+            <Button asChild size="lg">
               <Link href="/contact">
                 Schedule a call
                 <ArrowRight aria-hidden="true" data-icon="inline-end" />

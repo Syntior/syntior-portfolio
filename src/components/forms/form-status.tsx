@@ -29,7 +29,7 @@ export function FormSuccess({ title, children }: FormSuccessProps) {
       <h2
         ref={headingRef}
         tabIndex={-1}
-        className="mt-4 text-2xl font-semibold tracking-tight outline-none"
+        className="mt-4 font-brand text-2xl font-semibold tracking-tight outline-none sm:text-3xl"
       >
         {title}
       </h2>

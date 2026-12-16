@@ -42,7 +42,7 @@ export function NavLinks({
               aria-current={active ? "page" : undefined}
               onClick={onNavigate}
               className={cn(
-                "block rounded-md px-3 py-2 font-brand text-lg font-semibold text-foreground transition-colors hover:text-primary",
+                "block rounded-sm px-3 py-2 font-brand text-lg font-semibold text-foreground transition-colors hover:text-primary",
                 orientation === "vertical" && "py-3 text-xl",
                 active && "text-primary",
                 active &&

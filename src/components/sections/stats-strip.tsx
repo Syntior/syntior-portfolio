@@ -16,7 +16,7 @@ export function StatsStrip({ stats }: { stats: Stat[] }) {
           key={stat.label}
           className="flex min-w-0 flex-1 flex-col-reverse gap-1 px-3 py-4 sm:flex-none sm:px-7 sm:py-5"
         >
-          <dt className="font-mono text-[0.6875rem] leading-tight tracking-wider text-muted-foreground uppercase sm:text-xs">
+          <dt className="font-mono text-xs leading-tight tracking-wide text-muted-foreground uppercase sm:tracking-wider">
             {stat.label}
           </dt>
           <dd className="font-mono text-2xl font-bold tracking-tight text-primary tabular-nums sm:text-3xl">

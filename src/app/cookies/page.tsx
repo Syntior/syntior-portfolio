@@ -27,7 +27,7 @@ export default function CookiesPage() {
       <Section aria-label="Cookie policy">
         <div className="max-w-3xl space-y-10 text-base leading-relaxed text-muted-foreground sm:text-lg">
           <div>
-            <h2 className="font-brand text-2xl font-semibold text-foreground">What cookies are</h2>
+            <h2 className="font-brand text-xl font-semibold tracking-tight sm:text-2xl">What cookies are</h2>
             <p className="mt-3">
               Cookies and similar browser storage are small pieces of data a website saves on your
               device. They let a site remember things between visits, such as your preferences.
@@ -35,7 +35,7 @@ export default function CookiesPage() {
           </div>
 
           <div>
-            <h2 className="font-brand text-2xl font-semibold text-foreground">Necessary</h2>
+            <h2 className="font-brand text-xl font-semibold tracking-tight sm:text-2xl">Necessary</h2>
             <p className="mt-3">
               Always on. We save your cookie choice in your browser (as{" "}
               <code className="rounded bg-muted px-1.5 py-0.5 text-sm text-foreground">syntior-consent</code>)
@@ -44,7 +44,7 @@ export default function CookiesPage() {
           </div>
 
           <div>
-            <h2 className="font-brand text-2xl font-semibold text-foreground">Analytics</h2>
+            <h2 className="font-brand text-xl font-semibold tracking-tight sm:text-2xl">Analytics</h2>
             <p className="mt-3">
               Off unless you allow it. We don&apos;t run any analytics tools today. If we add one to
               learn which pages are useful, it will only load after you allow analytics, and we
@@ -53,7 +53,7 @@ export default function CookiesPage() {
           </div>
 
           <div>
-            <h2 className="font-brand text-2xl font-semibold text-foreground">Marketing</h2>
+            <h2 className="font-brand text-xl font-semibold tracking-tight sm:text-2xl">Marketing</h2>
             <p className="mt-3">
               Off unless you allow it. We don&apos;t run any marketing or advertising tools today.
               If we add one, it will only load after you allow marketing, and we will list it here.
@@ -61,7 +61,7 @@ export default function CookiesPage() {
           </div>
 
           <div>
-            <h2 className="font-brand text-2xl font-semibold text-foreground">Changing your choice</h2>
+            <h2 className="font-brand text-xl font-semibold tracking-tight sm:text-2xl">Changing your choice</h2>
             <p className="mt-3">
               You can change your choice at any time from{" "}
               <CookieSettingsButton className="font-medium text-primary underline-offset-4 hover:underline" />{" "}

@@ -11,14 +11,14 @@ const components: MDXComponents = {
   h2: ({ children, ...props }) => (
     <h2
       id={headingId(textOf(children))}
-      className="mt-10 mb-4 scroll-mt-24 text-xl font-semibold tracking-tight sm:mt-12 sm:text-2xl"
+      className="mt-10 mb-4 scroll-mt-24 font-brand text-xl font-semibold tracking-tight sm:mt-12 sm:text-2xl"
       {...props}
     >
       {children}
     </h2>
   ),
   h3: (props) => (
-    <h3 className="mt-8 mb-3 text-xl font-semibold tracking-tight" {...props} />
+    <h3 className="mt-8 mb-3 font-brand text-lg font-semibold tracking-tight sm:text-xl" {...props} />
   ),
   p: (props) => (
     <p className="my-5 text-base leading-7 text-foreground/85" {...props} />
@@ -68,7 +68,7 @@ const components: MDXComponents = {
   hr: (props) => <hr className="my-10 border-border" {...props} />,
   code: (props) => (
     <code
-      className="rounded-md bg-muted px-1.5 py-0.5 font-mono text-[0.875em] text-foreground"
+      className="rounded-sm bg-muted px-1.5 py-0.5 font-mono text-[0.875em] text-foreground"
       {...props}
     />
   ),

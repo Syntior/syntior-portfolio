@@ -146,7 +146,7 @@ export default function CommunityTermsPage() {
         <div className="max-w-3xl space-y-10 text-base leading-relaxed text-muted-foreground sm:text-lg">
           {terms.map((term) => (
             <div key={term.title}>
-              <h2 className="font-brand text-2xl font-semibold text-foreground">{term.title}</h2>
+              <h2 className="font-brand text-xl font-semibold tracking-tight sm:text-2xl">{term.title}</h2>
               <div className="mt-3">{term.body}</div>
             </div>
           ))}

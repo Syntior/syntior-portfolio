@@ -332,7 +332,7 @@ export function ChatWidget() {
                 <button
                   type="button"
                   onClick={close}
-                  className="rounded-md p-1.5 opacity-80 transition hover:bg-white/15 hover:opacity-100"
+                  className="rounded-sm p-1.5 opacity-80 transition hover:bg-white/15 hover:opacity-100"
                 >
                   <X className="size-5" aria-hidden="true" />
                   <span className="sr-only">Close chat</span>
@@ -361,7 +361,7 @@ export function ChatWidget() {
               <button
                 type="button"
                 onClick={() => setView("home")}
-                className="rounded-md p-1.5 text-muted-foreground transition hover:bg-muted hover:text-foreground"
+                className="rounded-sm p-1.5 text-muted-foreground transition hover:bg-muted hover:text-foreground"
               >
                 <ArrowLeft className="size-5" aria-hidden="true" />
                 <span className="sr-only">Back</span>
@@ -374,7 +374,7 @@ export function ChatWidget() {
               <button
                 type="button"
                 onClick={close}
-                className="rounded-md p-1.5 text-muted-foreground transition hover:bg-muted hover:text-foreground"
+                className="rounded-sm p-1.5 text-muted-foreground transition hover:bg-muted hover:text-foreground"
               >
                 <X className="size-5" aria-hidden="true" />
                 <span className="sr-only">Close chat</span>
@@ -390,7 +390,7 @@ export function ChatWidget() {
                 <div
                   key={message.id}
                   className={cn(
-                    "max-w-[85%] rounded-2xl px-4 py-2.5 text-[0.9375rem] leading-relaxed whitespace-pre-line",
+                    "max-w-[85%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed whitespace-pre-line",
                     message.from === "bot"
                       ? "self-start rounded-tl-sm bg-muted"
                       : "self-end rounded-tr-sm bg-primary text-primary-foreground",
@@ -403,7 +403,7 @@ export function ChatWidget() {
                         <Link
                           key={link.href}
                           href={link.href}
-                          className="rounded-md bg-card px-2.5 py-1 text-sm font-medium text-primary underline-offset-4 hover:underline"
+                          className="rounded-sm bg-card px-2.5 py-1 text-sm font-medium text-primary underline-offset-4 hover:underline"
                         >
                           {link.label} →
                         </Link>
@@ -456,7 +456,7 @@ export function ChatWidget() {
                 onChange={(event) => setDraft(event.target.value)}
                 placeholder={inputPlaceholder}
                 maxLength={3000}
-                className="h-11 flex-1 rounded-lg border border-input bg-background px-3 text-[0.9375rem] outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+                className="h-11 flex-1 rounded-lg border border-input bg-background px-3 text-base outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
               />
               <button
                 type="submit"

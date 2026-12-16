@@ -14,7 +14,7 @@ import {
 import { sendPersonalEmail } from "@/lib/email";
 import { interviewInvitationEmail } from "@/lib/email-templates";
 import { site } from "@/lib/site";
-import { isMessageStatus } from "@/lib/admin-messages";
+import { getMessageFile, isMessageStatus } from "@/lib/admin-messages";
 import { deletePrivateFiles } from "@/lib/cloudinary";
 import { clientAddress } from "@/lib/form-guards";
 import { DUMMY_HASH, hashPassword, verifyPassword } from "@/lib/password";
@@ -296,4 +296,30 @@ export async function sendInterviewEmailAction(
       ? `Sent to ${application.email}.`
       : "Test mode: the email was printed in the server terminal, not sent (Resend is not set up on this computer).",
   };
+}
+
+/**
+ * Deletes one client file from Cloudinary and its reference from the
+ * database. The message itself stays. The page asks to confirm first.
+ */
+export async function deleteFileAction(
+  _previous: AdminFormState,
+  formData: FormData,
+): Promise<AdminFormState> {
+  await requireAdmin();
+  if (!sql) return { status: "error", message: "The database is not connected." };
+
+  const file = await getMessageFile(String(formData.get("id") ?? ""));
+  if (!file) return { status: "error", message: "That file was not found. It may already be deleted." };
+
+  try {
+    await deletePrivateFiles([{ publicId: file.public_id, resourceType: file.resource_type }]);
+  } catch (error) {
+    console.error("[cloudinary] Could not delete file:", error);
+    return { status: "error", message: "The file could not be deleted from Cloudinary. Nothing was changed; please try again." };
+  }
+  await sql`delete from message_files where id = ${file.id}`;
+
+  revalidatePath("/admin", "layout");
+  return { status: "success", message: `Deleted ${file.original_name}.` };
 }

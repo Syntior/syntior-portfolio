@@ -8,20 +8,32 @@ import { formatBytes, STORAGE_CRITICAL, STORAGE_LIMIT_BYTES, STORAGE_WARNING } f
  * label, never colour alone.
  */
 const LEVELS = {
-  ok: { fill: "#257de0", track: "#cce3fd", icon: CircleCheck, text: "Healthy", ink: "text-[#15803d]" },
-  warning: { fill: "#fbb315", track: "#fde9b8", icon: TriangleAlert, text: "Getting full", ink: "text-amber-700" },
-  critical: { fill: "#dc3c3d", track: "#f8d3d3", icon: CircleAlert, text: "Almost full", ink: "text-[#b42318]" },
+  ok: { fill: "#257de0", track: "#cce3fd", icon: CircleCheck, text: "Healthy", ink: "text-success" },
+  warning: { fill: "#fbb315", track: "#fde9b8", icon: TriangleAlert, text: "Getting full", ink: "text-warning" },
+  critical: { fill: "#dc3c3d", track: "#f8d3d3", icon: CircleAlert, text: "Almost full", ink: "text-destructive" },
 };
 
-export function storageLevel(bytes: number) {
-  const share = bytes / STORAGE_LIMIT_BYTES;
+export function storageLevel(bytes: number, limitBytes = STORAGE_LIMIT_BYTES) {
+  const share = bytes / limitBytes;
   return share >= STORAGE_CRITICAL ? "critical" : share >= STORAGE_WARNING ? "warning" : "ok";
 }
 
-export function StorageMeter({ bytes }: { bytes: number }) {
-  const share = bytes / STORAGE_LIMIT_BYTES;
+type StorageMeterProps = {
+  bytes: number;
+  /** The plan's allowance. Defaults to the Neon database's free 1 GB. */
+  limitBytes?: number;
+  /** What the meter measures, for screen readers. */
+  label?: string;
+};
+
+export function StorageMeter({
+  bytes,
+  limitBytes = STORAGE_LIMIT_BYTES,
+  label = "Database storage used",
+}: StorageMeterProps) {
+  const share = bytes / limitBytes;
   const percent = share * 100;
-  const level = LEVELS[storageLevel(bytes)];
+  const level = LEVELS[storageLevel(bytes, limitBytes)];
   const Icon = level.icon;
 
   return (
@@ -29,7 +41,7 @@ export function StorageMeter({ bytes }: { bytes: number }) {
       <div className="flex items-baseline justify-between gap-4">
         <p className="font-brand text-2xl font-semibold tabular-nums">
           {formatBytes(bytes)}
-          <span className="ml-1 text-base font-normal text-muted-foreground">of {formatBytes(STORAGE_LIMIT_BYTES)}</span>
+          <span className="ml-1 text-base font-normal text-muted-foreground">of {formatBytes(limitBytes)}</span>
         </p>
         <p className={`inline-flex items-center gap-1.5 text-sm font-medium ${level.ink}`}>
           <Icon aria-hidden="true" className="size-4" />
@@ -38,7 +50,7 @@ export function StorageMeter({ bytes }: { bytes: number }) {
       </div>
       <div
         role="meter"
-        aria-label="Database storage used"
+        aria-label={label}
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={Math.round(percent * 10) / 10}

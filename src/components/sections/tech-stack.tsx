@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/layout/container";
+import { SectionHeading } from "@/components/layout/section-heading";
+import { ArrowLink } from "@/components/ui/arrow-link";
 import { Reveal } from "@/components/motion/reveal";
 import { cn } from "@/lib/utils";
 import {
@@ -41,7 +42,7 @@ function MarqueeRow({
                 <Link
                   href={`/technologies/${technologySlug(technology)}`}
                   tabIndex={copy ? -1 : undefined}
-                  className="block rounded-md px-6 font-brand text-5xl font-semibold whitespace-nowrap text-foreground/25 transition-colors hover:text-primary sm:text-6xl"
+                  className="block rounded-sm px-6 font-brand text-5xl font-semibold whitespace-nowrap text-foreground/25 transition-colors hover:text-primary sm:text-6xl"
                 >
                   {technology.name}
                 </Link>
@@ -59,38 +60,26 @@ export function TechStack() {
   return (
     <section
       aria-labelledby="tech-stack-heading"
-      className="border-t border-border bg-secondary/60 py-14 sm:py-20 md:py-28"
+      className="border-t border-border bg-secondary/60 py-12 sm:py-16 md:py-24"
     >
       <Container>
         <Reveal className="mx-auto max-w-3xl text-center">
-          <h2
+          <SectionHeading
             id="tech-stack-heading"
-            className="font-brand text-4xl font-semibold tracking-tight text-balance sm:text-5xl"
-          >
-            Yes, we cover the tech stack you rely on
-            <span className="text-primary">.</span>
-          </h2>
-          <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
-            Our team works across {technologies.length} languages, frameworks
-            and platforms, from the front end to the cloud, and picks the right
-            one for each project.
-          </p>
+            align="center"
+            title="Yes, we cover the tech stack you rely on"
+            description={`Our team works across ${technologies.length} languages, frameworks and platforms, from the front end to the cloud, and picks the right one for each project.`}
+          />
         </Reveal>
       </Container>
 
-      <div className="mt-14 space-y-6">
+      <div className="mt-10 space-y-6 sm:mt-12">
         <MarqueeRow items={rows[0]} />
         <MarqueeRow items={rows[1]} reverse />
       </div>
 
-      <div className="mt-14 text-center">
-        <Link
-          href="/technologies"
-          className="inline-flex items-center gap-2.5 border-b-2 border-foreground pb-2 text-lg font-semibold transition-colors hover:border-primary hover:text-primary"
-        >
-          Our full repertoire
-          <ArrowRight aria-hidden="true" className="size-5" />
-        </Link>
+      <div className="mt-10 text-center sm:mt-12">
+        <ArrowLink href="/technologies">Our full repertoire</ArrowLink>
       </div>
     </section>
   );

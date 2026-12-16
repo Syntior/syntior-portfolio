@@ -63,7 +63,7 @@ function Chapter({ id, title, accent, children, aside, stickyText }: ChapterProp
           <Reveal>
             <h2
               id={id}
-              className="font-brand text-3xl leading-[1.1] font-semibold tracking-tight text-balance sm:text-5xl"
+              className="font-brand text-3xl leading-heading font-medium tracking-tight text-balance sm:text-4xl lg:text-5xl"
             >
               {title}{" "}
               <span className="block text-primary">{accent}</span>
@@ -86,7 +86,7 @@ export default function AboutPage() {
         <Container className="py-16 sm:py-20 md:py-28">
           <Reveal immediate>
             <Eyebrow>About {site.name}</Eyebrow>
-            <h1 className="mt-6 max-w-5xl font-brand text-4xl leading-[1.08] font-semibold tracking-tight text-balance sm:text-6xl lg:text-7xl">
+            <h1 className="mt-6 max-w-5xl font-brand text-4xl leading-heading font-medium tracking-tight text-balance sm:text-5xl lg:text-6xl">
               We help businesses turn ideas into production-ready software.
             </h1>
             <p className="mt-8 flex flex-wrap items-center gap-4 font-brand text-2xl font-semibold tracking-tight text-primary sm:text-4xl">
@@ -108,7 +108,7 @@ export default function AboutPage() {
             accent="Built to production standards."
             aside={
               <Reveal delay={0.1}>
-                <div className="rounded-2xl border border-border bg-card p-6 shadow-[0_10px_40px_-12px] shadow-foreground/10 sm:p-8">
+                <div className="rounded-2xl bg-card p-6 shadow-panel ring-1 ring-border sm:p-8">
                   <p className="font-mono text-xs tracking-wider text-muted-foreground uppercase">
                     How every project runs
                   </p>
@@ -253,7 +253,7 @@ export default function AboutPage() {
             accent="Where developers grow with us."
             aside={
               <Reveal delay={0.1}>
-                <div className="rounded-2xl border border-border bg-card p-6 shadow-[0_10px_40px_-12px] shadow-foreground/10 sm:p-8">
+                <div className="rounded-2xl bg-card p-6 shadow-panel ring-1 ring-border sm:p-8">
                   <p className="font-mono text-xs tracking-wider text-muted-foreground uppercase">
                     The developer growth path
                   </p>

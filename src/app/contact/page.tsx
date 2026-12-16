@@ -1,29 +1,24 @@
-import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowUpRight, Mail } from "lucide-react";
 import { Section } from "@/components/layout/section";
 import { PageHeader } from "@/components/layout/page-header";
 import { ContactForm } from "@/components/forms/contact-form";
 import { EmailLink } from "@/components/ui/email-link";
 import { socialIcons } from "@/components/brand/social-icons";
 import { pageMetadata } from "@/lib/seo";
-import { officeAddress, site } from "@/lib/site";
+import { site } from "@/lib/site";
 
 export const metadata = pageMetadata({
   title: "Contact",
   description:
-    "Get in touch with Syntior. Schedule a call, ask about our work, or reach us by phone and email.",
+    "Get in touch with Syntior. Send a message, ask about our work, or reach us by email, LinkedIn or X.",
   path: "/contact",
 });
 
-/** One card per mailbox, so each kind of message reaches the right inbox. */
-const emailContacts = [
-  { label: "General & projects", address: site.emails.info },
-  { label: "Client support", address: site.emails.support },
-  { label: "Careers", address: site.emails.careers },
-  { label: "Community", address: site.emails.community },
-];
+/** The contact page shows only these social profiles, in this order. */
+const contactSocials = ["LinkedIn", "X"];
 
 const linkClass =
-  "group flex items-center gap-4 rounded-xl border border-border bg-card p-4 transition-colors hover:border-primary/60";
+  "group flex items-center gap-4 rounded-xl bg-card p-4 ring-1 ring-border transition-colors hover:ring-primary/40";
 
 export default function ContactPage() {
   return (
@@ -52,39 +47,21 @@ export default function ContactPage() {
             </h2>
 
             <ul role="list" className="mt-6 space-y-3">
-              {site.offices.map((office) => (
-                <li key={office.country}>
-                  <a href={office.phone.href} className={linkClass}>
-                    <Phone className="size-6 shrink-0" aria-hidden="true" />
-                    <span className="min-w-0 flex-1">
-                      <span className="block font-medium">{office.country}</span>
-                      <span className="block truncate text-sm text-muted-foreground">
-                        {office.phone.display}
-                      </span>
-                      <span className="mt-0.5 flex items-start gap-1.5 text-sm text-muted-foreground">
-                        <MapPin className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
-                        {officeAddress(office)}
-                      </span>
+              <li>
+                <EmailLink address={site.emails.info} className={`${linkClass} w-full`}>
+                  <Mail className="size-6 shrink-0" aria-hidden="true" />
+                  <span className="min-w-0 flex-1">
+                    <span className="block font-medium">General & projects</span>
+                    <span className="block truncate text-sm text-muted-foreground">
+                      {site.emails.info}
                     </span>
-                  </a>
-                </li>
-              ))}
+                  </span>
+                </EmailLink>
+              </li>
 
-              {emailContacts.map((contact) => (
-                <li key={contact.address}>
-                  <EmailLink address={contact.address} className={`${linkClass} w-full`}>
-                    <Mail className="size-6 shrink-0" aria-hidden="true" />
-                    <span className="min-w-0 flex-1">
-                      <span className="block font-medium">{contact.label}</span>
-                      <span className="block truncate text-sm text-muted-foreground">
-                        {contact.address}
-                      </span>
-                    </span>
-                  </EmailLink>
-                </li>
-              ))}
-
-              {site.socials.map((social) => {
+              {site.socials
+                .filter((social) => contactSocials.includes(social.label))
+                .map((social) => {
                 const Icon = socialIcons[social.label];
                 return (
                   <li key={social.label}>

@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/layout/container";
 import { JoinButton } from "@/components/community/join-dialog";
@@ -6,6 +5,7 @@ import { RotatingEvents } from "@/components/community/rotating-events";
 import { TechOrbit } from "@/components/community/tech-orbit";
 import { Eyebrow } from "@/components/layout/section-heading";
 import { Reveal } from "@/components/motion/reveal";
+import { ArrowLink } from "@/components/ui/arrow-link";
 import { StatsStrip } from "@/components/sections/stats-strip";
 import { communityStats } from "@/data/community-stats";
 import { site } from "@/lib/site";
@@ -22,7 +22,7 @@ export function CommunityHero() {
           <Eyebrow>{site.community.name}</Eyebrow>
           <h1
             id="community-hero-heading"
-            className="mt-4 font-brand text-[2.25rem] leading-[1.12] font-medium tracking-tight text-balance sm:text-5xl lg:text-6xl"
+            className="mt-4 font-brand text-4xl leading-heading font-medium tracking-tight text-balance sm:text-5xl lg:text-6xl"
           >
             <span className="block">Build cool stuff.</span>
             <span className="block">Ship real projects.</span>
@@ -38,16 +38,7 @@ export function CommunityHero() {
               Apply to join
               <ArrowRight aria-hidden="true" data-icon="inline-end" />
             </JoinButton>
-            <Link
-              href="/community/how-it-works"
-              className="group inline-flex items-center gap-2 border-b-2 border-foreground pb-1 font-brand text-lg font-medium transition-colors hover:border-primary hover:text-primary"
-            >
-              How it works
-              <ArrowRight
-                aria-hidden="true"
-                className="size-5 transition-transform group-hover:translate-x-1 motion-reduce:transition-none"
-              />
-            </Link>
+            <ArrowLink href="/community/how-it-works">How it works</ArrowLink>
           </div>
 
           <div className="mt-10">

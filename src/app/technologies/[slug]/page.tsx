@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Check, ChevronRight, House } from "lucide-react";
 import { Container } from "@/components/layout/container";
 import { Section } from "@/components/layout/section";
+import { SectionHeading } from "@/components/layout/section-heading";
 import { ContactForm } from "@/components/forms/contact-form";
 import { TechLogo } from "@/components/brand/tech-logo";
 import {
@@ -98,7 +99,7 @@ export default async function TechnologyPage({
               </div>
               <h1
                 id="technology-heading"
-                className="mt-5 font-brand text-4xl leading-[1.08] font-semibold tracking-tight text-balance sm:text-5xl xl:text-6xl"
+                className="mt-5 font-brand text-4xl leading-heading font-medium tracking-tight text-balance sm:text-5xl lg:text-6xl"
               >
                 Build with {displayName},{" "}
                 <span className="text-primary">to production standards.</span>
@@ -135,12 +136,7 @@ export default async function TechnologyPage({
       </section>
 
       <Section aria-labelledby="uses-heading">
-        <h2
-          id="uses-heading"
-          className="font-brand text-3xl font-semibold tracking-tight sm:text-4xl"
-        >
-          What we build with {technology.name}
-        </h2>
+        <SectionHeading id="uses-heading" title={`What we build with ${technology.name}`} />
         <ul role="list" className="mt-10 grid gap-6 md:grid-cols-3">
           {technology.uses.map((use) => (
             <li

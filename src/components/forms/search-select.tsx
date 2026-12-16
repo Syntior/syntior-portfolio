@@ -54,7 +54,7 @@ function useCombobox(itemCount: number) {
 const listClass =
   "absolute z-20 mt-1 max-h-60 w-full overflow-y-auto rounded-lg border border-border bg-popover p-1 text-sm shadow-lg";
 const optionClass =
-  "flex w-full cursor-pointer items-center gap-2 rounded-md px-3 py-2 text-left";
+  "flex w-full cursor-pointer items-center gap-2 rounded-sm px-3 py-2 text-left";
 /** The "Other (type your own)" row: pinned to the bottom, so it shows without scrolling. */
 const otherRowClass =
   "sticky bottom-0 mt-1 border-t border-border bg-popover font-medium text-primary";
@@ -357,13 +357,13 @@ export function MultiSearchSelect({
           {selected.map((skill) => (
             <li
               key={skill}
-              className="inline-flex items-center gap-1 rounded-md border border-primary/70 py-0.5 pr-1 pl-2.5 font-brand text-sm font-medium text-primary"
+              className="inline-flex items-center gap-1 rounded-sm border border-primary/70 py-0.5 pr-1 pl-2.5 font-brand text-sm font-medium text-primary"
             >
               {skill}
               <button
                 type="button"
                 onClick={() => remove(skill)}
-                className="grid size-5 place-items-center rounded-sm hover:bg-primary/10"
+                className="grid size-6 place-items-center rounded-sm hover:bg-primary/10"
               >
                 <X aria-hidden="true" className="size-3.5" />
                 <span className="sr-only">Remove {skill}</span>

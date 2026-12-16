@@ -3,11 +3,11 @@ import { cn } from "@/lib/utils";
 /** Status chips for applications and client messages. Always a word, never colour alone. */
 const styles: Record<string, string> = {
   new: "bg-primary/10 text-primary",
-  interview_scheduled: "bg-amber-100 text-amber-800",
-  accepted: "bg-green-100 text-green-800",
+  interview_scheduled: "bg-warning/10 text-warning-strong",
+  accepted: "bg-success/10 text-success-strong",
   rejected: "bg-muted text-muted-foreground",
   read: "bg-muted text-foreground/80",
-  replied: "bg-green-100 text-green-800",
+  replied: "bg-success/10 text-success-strong",
   archived: "bg-muted text-muted-foreground",
 };
 

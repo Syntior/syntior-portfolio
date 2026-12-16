@@ -53,7 +53,7 @@ export function LevelsPath() {
                 {level.skills.map((skill) => (
                   <li
                     key={skill}
-                    className="rounded-md bg-muted px-2.5 py-1 font-mono text-xs text-muted-foreground"
+                    className="rounded-sm bg-muted px-2.5 py-1 font-mono text-xs text-muted-foreground"
                   >
                     {skill}
                   </li>

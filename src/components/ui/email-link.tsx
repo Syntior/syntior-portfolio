@@ -63,7 +63,7 @@ export function EmailLink({
   }
 
   const itemClass =
-    "flex cursor-pointer items-center gap-2 rounded-md px-3 py-2 text-sm outline-none select-none data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground";
+    "flex cursor-pointer items-center gap-2 rounded-sm px-3 py-2 text-sm outline-none select-none data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground";
 
   return (
     <DropdownMenu.Root modal={false}>

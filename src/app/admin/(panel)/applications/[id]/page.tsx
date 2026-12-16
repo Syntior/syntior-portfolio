@@ -20,7 +20,7 @@ export const metadata = { title: "Application" };
 type Props = { params: Promise<{ id: string }> };
 
 const tagClass =
-  "inline-flex items-center rounded-md border border-primary/70 px-2.5 py-0.5 font-brand text-sm font-medium text-primary";
+  "inline-flex items-center rounded-sm border border-primary/70 px-2.5 py-0.5 font-brand text-sm font-medium text-primary";
 
 /** One application in full, with the team's review form. */
 export default async function AdminApplicationPage({ params }: Props) {

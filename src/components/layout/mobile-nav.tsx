@@ -47,7 +47,7 @@ export function MobileNav() {
             onNavigate={close}
           />
           <div className="mt-auto flex flex-col gap-3">
-            <Button asChild size="lg" className="font-brand" onClick={close}>
+            <Button asChild size="lg" onClick={close}>
               <Link href="/contact">Contact us</Link>
             </Button>
           </div>

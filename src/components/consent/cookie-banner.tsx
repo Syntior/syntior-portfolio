@@ -113,10 +113,10 @@ export function CookieBanner() {
 
           {!manage ? (
             <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap lg:shrink-0">
-              <Button size="lg" className="font-brand" onClick={() => decide({ analytics: true, marketing: true })}>
+              <Button size="lg" onClick={() => decide({ analytics: true, marketing: true })}>
                 Accept all
               </Button>
-              <Button size="lg" variant="outline" className="font-brand" onClick={() => setManage(true)}>
+              <Button size="lg" variant="outline" onClick={() => setManage(true)}>
                 Manage preferences
               </Button>
               <Button
@@ -176,13 +176,13 @@ export function CookieBanner() {
               })}
             </ul>
             <div className="mt-5 flex flex-col gap-2.5 sm:flex-row sm:justify-end">
-              <Button size="lg" variant="outline" className="font-brand" onClick={() => decide({ analytics: false, marketing: false })}>
+              <Button size="lg" variant="outline" onClick={() => decide({ analytics: false, marketing: false })}>
                 Reject optional
               </Button>
-              <Button size="lg" variant="outline" className="font-brand" onClick={() => decide(choice)}>
+              <Button size="lg" variant="outline" onClick={() => decide(choice)}>
                 Save my choices
               </Button>
-              <Button size="lg" className="font-brand" onClick={() => decide({ analytics: true, marketing: true })}>
+              <Button size="lg" onClick={() => decide({ analytics: true, marketing: true })}>
                 Accept all
               </Button>
             </div>

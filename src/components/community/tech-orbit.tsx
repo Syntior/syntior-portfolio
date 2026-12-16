@@ -127,7 +127,7 @@ export function TechOrbit() {
         {/* Centre: the Syntior mark. */}
         <div
           aria-hidden="true"
-          className="absolute top-1/2 left-1/2 grid size-24 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-3xl bg-card shadow-[0_10px_40px_-12px] shadow-primary/40 ring-1 ring-border sm:size-28"
+          className="absolute top-1/2 left-1/2 grid size-24 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-3xl bg-card shadow-panel shadow-primary/40 ring-1 ring-border sm:size-28"
         >
           <LogoMark className="size-12 sm:size-14" />
         </div>
@@ -137,7 +137,7 @@ export function TechOrbit() {
       <div className="mx-auto mt-10 flex w-fit items-center gap-3 rounded-xl bg-card px-4 py-3 shadow-lg ring-1 ring-border sm:mt-12">
         <span
           aria-hidden="true"
-          className="grid size-7 shrink-0 place-items-center rounded-md bg-primary text-primary-foreground"
+          className="grid size-7 shrink-0 place-items-center rounded-sm bg-primary text-primary-foreground"
         >
           <Check className="size-4" strokeWidth={3} />
         </span>

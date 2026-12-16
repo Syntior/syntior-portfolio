@@ -1,5 +1,6 @@
 import { CirclePlus } from "lucide-react";
-import { Container } from "@/components/layout/container";
+import { Section } from "@/components/layout/section";
+import { SectionHeading } from "@/components/layout/section-heading";
 import { Reveal } from "@/components/motion/reveal";
 import { homeFaq } from "@/data/faq";
 import { jsonLd } from "@/lib/seo";
@@ -21,25 +22,16 @@ const faqJsonLd = {
  */
 export function HomeFaq() {
   return (
-    <section
-      aria-labelledby="home-faq-heading"
-      className="border-t border-border bg-secondary/50 py-12 sm:py-16 md:py-24"
-    >
+    <Section aria-labelledby="home-faq-heading" bordered className="bg-secondary/50">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLd(faqJsonLd) }}
       />
-      <Container>
         <Reveal>
-          <h2
-            id="home-faq-heading"
-            className="text-center font-brand text-4xl font-semibold tracking-tight sm:text-5xl"
-          >
-            FAQs
-          </h2>
+          <SectionHeading id="home-faq-heading" align="center" title="FAQs" />
         </Reveal>
 
-        <div className="mx-auto mt-8 max-w-4xl divide-y divide-border sm:mt-12">
+        <div className="mx-auto mt-10 max-w-4xl divide-y divide-border sm:mt-12">
           {homeFaq.map((item) => (
             <details key={item.id} name="home-faq" className="group">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 font-brand text-lg font-medium transition-colors hover:text-primary sm:py-7 sm:text-xl [&::-webkit-details-marker]:hidden">
@@ -56,7 +48,6 @@ export function HomeFaq() {
             </details>
           ))}
         </div>
-      </Container>
-    </section>
+    </Section>
   );
 }

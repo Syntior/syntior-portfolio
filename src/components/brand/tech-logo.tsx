@@ -22,7 +22,7 @@ export function TechLogo({
       <span
         aria-hidden="true"
         className={cn(
-          "inline-flex shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary",
+          "inline-flex shrink-0 items-center justify-center rounded-sm bg-primary/10 text-primary",
           className,
         )}
       >

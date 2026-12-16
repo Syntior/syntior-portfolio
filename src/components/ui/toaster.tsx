@@ -37,7 +37,7 @@ export function Toaster() {
           title: "text-sm leading-snug font-medium",
           description: "text-sm leading-snug text-muted-foreground",
           closeButton:
-            "absolute top-3 right-3 grid size-6 place-items-center rounded-md text-muted-foreground hover:bg-secondary hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none [&_svg]:size-4",
+            "absolute top-3 right-3 grid size-6 place-items-center rounded-sm text-muted-foreground hover:bg-secondary hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none [&_svg]:size-4",
         },
       }}
     />

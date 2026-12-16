@@ -221,7 +221,7 @@ export function MegaMenu({ items }: { items: NavItem[] }) {
                   triggerRefs.current.get(openHref!)?.focus();
                   close();
                 }}
-                className="self-start rounded-md p-1.5 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                className="self-start rounded-sm p-1.5 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
               >
                 <X aria-hidden="true" className="size-6" />
                 <span className="sr-only">Close menu</span>

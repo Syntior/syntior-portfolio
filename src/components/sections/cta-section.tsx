@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Container } from "@/components/layout/container";
-import { Eyebrow } from "@/components/layout/section-heading";
+import { Section } from "@/components/layout/section";
+import { SectionHeading } from "@/components/layout/section-heading";
 import { Reveal } from "@/components/motion/reveal";
 
 export type CtaLink = { href: string; label: string };
@@ -27,36 +27,30 @@ export function CtaSection({
   secondary,
 }: CtaSectionProps) {
   return (
-    <section aria-labelledby="cta-heading" className="border-t border-border py-16 md:py-24">
-      <Container>
-        <Reveal>
-          <div className="rounded-2xl border border-border bg-card p-8 md:p-14">
-            <Eyebrow>{eyebrow}</Eyebrow>
-            <h2
-              id="cta-heading"
-              className="mt-3 max-w-2xl text-3xl font-semibold tracking-tight text-balance sm:text-4xl"
-            >
-              {title}
-            </h2>
-            <p className="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-              {description}
-            </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Button asChild size="lg">
-                <Link href={primary.href}>
-                  {primary.label}
-                  <ArrowRight aria-hidden="true" data-icon="inline-end" />
-                </Link>
+    <Section aria-labelledby="cta-heading" bordered>
+      <Reveal>
+        <div className="rounded-2xl bg-card p-6 shadow-panel ring-1 ring-border sm:p-8 lg:p-10">
+          <SectionHeading
+            id="cta-heading"
+            eyebrow={eyebrow}
+            title={title}
+            description={description}
+          />
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <Button asChild size="lg">
+              <Link href={primary.href}>
+                {primary.label}
+                <ArrowRight aria-hidden="true" data-icon="inline-end" />
+              </Link>
+            </Button>
+            {secondary ? (
+              <Button asChild size="lg" variant="outline">
+                <Link href={secondary.href}>{secondary.label}</Link>
               </Button>
-              {secondary ? (
-                <Button asChild size="lg" variant="outline">
-                  <Link href={secondary.href}>{secondary.label}</Link>
-                </Button>
-              ) : null}
-            </div>
+            ) : null}
           </div>
-        </Reveal>
-      </Container>
-    </section>
+        </div>
+      </Reveal>
+    </Section>
   );
 }

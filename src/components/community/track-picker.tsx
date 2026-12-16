@@ -16,26 +16,23 @@ import { interestAreas } from "@/lib/validation";
 
 type AreaValue = (typeof interestAreas)[number]["value"];
 
-/**
- * One line and a tile colour per track, keyed by the join form's area values.
- * Colours match the home page's discipline cards (data/disciplines.ts).
- */
-const trackDetails: Record<AreaValue, { icon: LucideIcon; color: string; line: string }> = {
-  "full-stack": { icon: Layers, color: "#1e3a8a", line: "Build whole features, front to back." },
-  frontend: { icon: LayoutTemplate, color: "#ea580c", line: "Fast, accessible interfaces people use." },
-  backend: { icon: Server, color: "#1f2937", line: "APIs, databases and the logic behind them." },
-  mobile: { icon: Smartphone, color: "#1d4ed8", line: "Apps for iOS and Android." },
-  qa: { icon: FlaskConical, color: "#15803d", line: "Tests and automation that catch bugs first." },
-  "ui-ux": { icon: Palette, color: "#0f766e", line: "Flows and screens that make sense to people." },
-  devops: { icon: Cloud, color: "#0369a1", line: "Docker, CI/CD and reliable deployments." },
+/** An icon and one line per track, keyed by the join form's area values. */
+const trackDetails: Record<AreaValue, { icon: LucideIcon; line: string }> = {
+  "full-stack": { icon: Layers, line: "Build whole features, front to back." },
+  frontend: { icon: LayoutTemplate, line: "Fast, accessible interfaces people use." },
+  backend: { icon: Server, line: "APIs, databases and the logic behind them." },
+  mobile: { icon: Smartphone, line: "Apps for iOS and Android." },
+  qa: { icon: FlaskConical, line: "Tests and automation that catch bugs first." },
+  "ui-ux": { icon: Palette, line: "Flows and screens that make sense to people." },
+  devops: { icon: Cloud, line: "Docker, CI/CD and reliable deployments." },
 };
 
 /** "Pick your track" cards. Choosing one opens the join popup with that track selected. */
 export function TrackPicker() {
   return (
-    <ul role="list" className="mt-10 grid gap-4 sm:mt-14 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
+    <ul role="list" className="mt-10 grid gap-6 sm:mt-12 sm:grid-cols-2 lg:grid-cols-4">
       {interestAreas.map((area) => {
-        const { icon: Icon, color, line } = trackDetails[area.value];
+        const { icon: Icon, line } = trackDetails[area.value];
         return (
           <li key={area.value}>
             <button
@@ -45,12 +42,11 @@ export function TrackPicker() {
             >
               <span
                 aria-hidden="true"
-                className="grid size-12 place-items-center rounded-xl text-white shadow-sm"
-                style={{ backgroundColor: color }}
+                className="grid size-12 place-items-center rounded-xl bg-primary text-primary-foreground shadow-sm"
               >
                 <Icon className="size-6" strokeWidth={1.75} />
               </span>
-              <span className="mt-5 inline-flex items-center gap-2 font-brand text-xl font-medium tracking-tight transition-colors group-hover:text-primary">
+              <span className="mt-5 inline-flex items-center gap-2 font-brand text-xl leading-tight font-medium tracking-tight transition-colors group-hover:text-primary">
                 {area.label}
                 <ArrowRight
                   aria-hidden="true"
@@ -68,7 +64,7 @@ export function TrackPicker() {
 
       <li>
         <div className="flex h-full flex-col justify-center rounded-2xl border-2 border-dashed border-border p-6">
-          <p className="font-brand text-xl font-medium tracking-tight">Not sure yet?</p>
+          <p className="font-brand text-xl leading-tight font-medium tracking-tight">Not sure yet?</p>
           <p className="mt-2 font-brand text-base leading-relaxed text-foreground/80">
             Pick the one you like most today. You can explore the others as you grow.
           </p>

@@ -149,3 +149,17 @@ export async function fileTotals(): Promise<{ files: number; bytes: number }> {
   const [row] = await sql`select count(*)::int as files, coalesce(sum(bytes), 0)::bigint as bytes from message_files`;
   return { files: row.files as number, bytes: Number(row.bytes) };
 }
+
+export type StoredClientFile = MessageFile & { created_at: string; sender: string };
+
+/** The newest client files across all messages, with who sent them. */
+export async function listAllFiles(limit = 100): Promise<StoredClientFile[]> {
+  if (!sql) return [];
+  const rows = await sql`
+    select f.*, m.name as sender from message_files f
+    join messages m on m.id = f.message_id
+    order by f.created_at desc
+    limit ${limit}
+  `;
+  return rows as StoredClientFile[];
+}

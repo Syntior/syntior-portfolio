@@ -127,7 +127,7 @@ export function JoinDialog({ openOnLoad = false }: { openOnLoad?: boolean }) {
             }
           }}
           className="fixed top-1/2 left-1/2 z-50 max-h-[calc(100dvh-2rem)] w-[calc(100vw-2rem)] max-w-2xl -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-2xl bg-card p-6 shadow-2xl duration-200 sm:p-8 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95">
-          <Dialog.Title className="pr-10 font-brand text-3xl leading-[1.12] font-medium tracking-tight sm:text-4xl">
+          <Dialog.Title className="pr-10 font-brand text-3xl leading-heading font-medium tracking-tight sm:text-4xl">
             Join the community<span className="text-primary">.</span>
           </Dialog.Title>
           <Dialog.Description className="mt-3 font-brand text-base leading-relaxed text-foreground/80 sm:text-lg">

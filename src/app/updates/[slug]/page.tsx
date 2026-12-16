@@ -4,6 +4,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Clock, UserRound } from "lucide-react";
 import { Container } from "@/components/layout/container";
+import { Section } from "@/components/layout/section";
+import { SectionHeading } from "@/components/layout/section-heading";
 import { DiscussCta } from "@/components/sections/discuss-cta";
 import {
   ReadingProgress,
@@ -148,7 +150,7 @@ export default async function UpdatePage({
                   {update.tags.map((tag) => (
                     <li
                       key={tag}
-                      className="rounded-md bg-muted px-2.5 py-1 font-mono text-xs text-muted-foreground"
+                      className="rounded-sm bg-muted px-2.5 py-1 font-mono text-xs text-muted-foreground"
                     >
                       #{tag}
                     </li>
@@ -210,20 +212,16 @@ export default async function UpdatePage({
       </article>
 
       {related.length > 0 ? (
-        <section aria-labelledby="related-heading" className="border-t border-border bg-secondary/40 py-12 sm:py-16">
-          <Container>
-            <h2 id="related-heading" className="text-2xl font-semibold tracking-tight sm:text-3xl">
-              Keep reading
-            </h2>
-            <ul role="list" className="mt-8 grid gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
-              {related.map((item) => (
-                <li key={item.slug}>
-                  <PostCard post={item} />
-                </li>
-              ))}
-            </ul>
-          </Container>
-        </section>
+        <Section aria-labelledby="related-heading" bordered className="bg-secondary/40">
+          <SectionHeading id="related-heading" title="Keep reading" />
+          <ul role="list" className="mt-10 grid gap-6 sm:mt-12 sm:grid-cols-2 lg:grid-cols-3">
+            {related.map((item) => (
+              <li key={item.slug}>
+                <PostCard post={item} />
+              </li>
+            ))}
+          </ul>
+        </Section>
       ) : null}
 
       <DiscussCta

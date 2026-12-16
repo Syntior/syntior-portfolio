@@ -71,7 +71,7 @@ export default function ServicesPage() {
                   <li
                     key={item}
                     id={serviceAnchor(item)}
-                    className="scroll-mt-28 text-[0.9375rem] leading-snug font-medium sm:text-lg"
+                    className="scroll-mt-28 text-base leading-snug font-medium sm:text-lg"
                   >
                     <Link
                       href={serviceHref(item)}

@@ -94,7 +94,7 @@ export default async function ServicePage({
               </p>
               <h1
                 id="service-heading"
-                className="mt-5 font-brand text-4xl leading-[1.08] font-medium tracking-tight text-balance sm:text-5xl xl:text-6xl"
+                className="mt-5 font-brand text-4xl leading-heading font-medium tracking-tight text-balance sm:text-5xl lg:text-6xl"
               >
                 Expert {name},{" "}
                 <span className="text-primary">built to production standards.</span>

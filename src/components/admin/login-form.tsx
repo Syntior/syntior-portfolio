@@ -37,7 +37,7 @@ export function LoginForm() {
         <Input id="admin-password" name="password" type="password" autoComplete="current-password" required />
       </div>
 
-      <Button type="submit" size="lg" className="w-full font-brand" disabled={pending}>
+      <Button type="submit" size="lg" className="w-full" disabled={pending}>
         <LogIn aria-hidden="true" data-icon="inline-start" />
         {pending ? "Signing in…" : "Sign in"}
       </Button>

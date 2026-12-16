@@ -178,7 +178,7 @@ export function AdminShell({
           <span className="sr-only">Open admin menu</span>
         </Button>
 
-        <Link href="/admin" className="flex shrink-0 items-center gap-2 rounded-md pr-2">
+        <Link href="/admin" className="flex shrink-0 items-center gap-2 rounded-sm pr-2">
           <LogoMark className="size-8 sm:size-8" />
           <span className="font-logo text-xl font-semibold tracking-tight text-primary">Syntior</span>
           <span className="hidden text-xl text-muted-foreground sm:inline">Admin</span>
@@ -252,7 +252,7 @@ export function AdminShell({
                 <DropdownMenu.Item asChild>
                   <Link
                     href="/admin/account"
-                    className="flex items-center gap-2 rounded-md px-3 py-2 text-sm outline-none data-[highlighted]:bg-accent"
+                    className="flex items-center gap-2 rounded-sm px-3 py-2 text-sm outline-none data-[highlighted]:bg-accent"
                   >
                     <KeyRound aria-hidden="true" className="size-4 text-muted-foreground" />
                     Change password
@@ -262,7 +262,7 @@ export function AdminShell({
                     before a native click would reach a submit button. */}
                 <DropdownMenu.Item
                   onSelect={() => logoutFormRef.current?.requestSubmit()}
-                  className="flex w-full cursor-default items-center gap-2 rounded-md px-3 py-2 text-left text-sm outline-none data-[highlighted]:bg-accent"
+                  className="flex w-full cursor-default items-center gap-2 rounded-sm px-3 py-2 text-left text-sm outline-none data-[highlighted]:bg-accent"
                 >
                   <LogOut aria-hidden="true" className="size-4 text-muted-foreground" />
                   Sign out

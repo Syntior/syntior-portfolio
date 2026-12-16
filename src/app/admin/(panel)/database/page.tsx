@@ -1,12 +1,17 @@
 import { CircleCheck, Download, TriangleAlert } from "lucide-react";
 import { AdminCard, AdminPageHeader } from "@/components/admin/admin-page-header";
 import { CleanupForm } from "@/components/admin/cleanup-form";
+import { ClientFilesList } from "@/components/admin/client-files-list";
 import { StorageMeter } from "@/components/admin/storage-meter";
 import { Button } from "@/components/ui/button";
 import { requireAdmin } from "@/lib/admin-auth";
 import { formatBytes, STORAGE_LIMIT_BYTES, storageUsage } from "@/lib/admin-stats";
-import { fileTotals } from "@/lib/admin-messages";
-import { cloudinaryReady } from "@/lib/cloudinary";
+import { formatDateTime } from "@/lib/admin-applications";
+import { fileTotals, listAllFiles } from "@/lib/admin-messages";
+import { cloudinaryReady, cloudinaryUsage, viewableInBrowser } from "@/lib/cloudinary";
+
+/** Cloudinary counts 1 credit as 1 GB of storage. */
+const GB = 1024 * 1024 * 1024;
 
 export const metadata = { title: "Database" };
 
@@ -21,7 +26,12 @@ const tableLabels: Record<string, string> = {
 /** Storage health, backups and clean-up for the Neon database. */
 export default async function AdminDatabasePage() {
   await requireAdmin();
-  const [storage, files] = await Promise.all([storageUsage(), fileTotals()]);
+  const [storage, files, cloud, fileList] = await Promise.all([
+    storageUsage(),
+    fileTotals(),
+    cloudinaryUsage(),
+    listAllFiles(),
+  ]);
 
   // Rough capacity: average space per stored record so far (or ~2 KB before any data).
   const records = storage?.tables
@@ -79,21 +89,21 @@ export default async function AdminDatabasePage() {
             </h2>
             <ol className="mt-4 space-y-4 text-sm leading-relaxed">
               <li className="flex gap-3">
-                <span className="grid size-6 shrink-0 place-items-center rounded-md bg-primary text-xs font-semibold text-primary-foreground">1</span>
+                <span className="grid size-6 shrink-0 place-items-center rounded-sm bg-primary text-xs font-semibold text-primary-foreground">1</span>
                 <span>
                   <strong className="font-semibold">Back up.</strong> Download both CSV files below and keep
                   them somewhere safe (for example Google Drive).
                 </span>
               </li>
               <li className="flex gap-3">
-                <span className="grid size-6 shrink-0 place-items-center rounded-md bg-primary text-xs font-semibold text-primary-foreground">2</span>
+                <span className="grid size-6 shrink-0 place-items-center rounded-sm bg-primary text-xs font-semibold text-primary-foreground">2</span>
                 <span>
                   <strong className="font-semibold">Clean up.</strong> Delete archived messages and rejected
                   applications older than a few months with the tool below. Archive messages you have finished with.
                 </span>
               </li>
               <li className="flex gap-3">
-                <span className="grid size-6 shrink-0 place-items-center rounded-md bg-primary text-xs font-semibold text-primary-foreground">3</span>
+                <span className="grid size-6 shrink-0 place-items-center rounded-sm bg-primary text-xs font-semibold text-primary-foreground">3</span>
                 <span>
                   <strong className="font-semibold">Upgrade if needed.</strong> If the meter stays above 70% after
                   cleaning, move to Neon&apos;s paid plan from the Vercel dashboard. Nothing in the website has to change.
@@ -114,7 +124,7 @@ export default async function AdminDatabasePage() {
                   Client files (Cloudinary)
                 </h2>
                 <p className="mt-1 text-sm text-muted-foreground">
-                  Consultation attachments, stored privately. Cleaning up archived messages also deletes their files.
+                  Consultation attachments, stored privately in the Syntior folder. Delete a file below, or clean up archived messages to delete theirs.
                 </p>
               </div>
               <p
@@ -128,16 +138,68 @@ export default async function AdminDatabasePage() {
                 {cloudinaryReady ? "Connected" : "Not connected (set CLOUDINARY_URL)"}
               </p>
             </div>
-            <dl className="mt-4 flex flex-wrap gap-x-10 gap-y-2">
+            {cloud ? (
+              <div className="mt-6">
+                <StorageMeter
+                  bytes={cloud.creditsUsed * GB}
+                  limitBytes={cloud.creditsLimit * GB}
+                  label="Cloudinary plan used this month"
+                />
+              </div>
+            ) : null}
+
+            <dl className="mt-6 grid gap-x-10 gap-y-4 sm:grid-cols-2 lg:grid-cols-5">
               <div>
-                <dt className="text-sm text-muted-foreground">Files</dt>
+                <dt className="text-sm text-muted-foreground">Client files</dt>
                 <dd className="font-brand text-2xl font-semibold tabular-nums">{files.files.toLocaleString("en-US")}</dd>
               </div>
               <div>
-                <dt className="text-sm text-muted-foreground">Total size</dt>
+                <dt className="text-sm text-muted-foreground">Their size</dt>
                 <dd className="font-brand text-2xl font-semibold tabular-nums">{formatBytes(files.bytes)}</dd>
               </div>
+              {cloud ? (
+                <>
+                  <div>
+                    <dt className="text-sm text-muted-foreground">Whole account stored</dt>
+                    <dd className="font-brand text-2xl font-semibold tabular-nums">{formatBytes(cloud.storageBytes)}</dd>
+                  </div>
+                  <div>
+                    <dt className="text-sm text-muted-foreground">Space left this month</dt>
+                    <dd className="font-brand text-2xl font-semibold tabular-nums">
+                      {formatBytes(Math.max(0, cloud.creditsLimit - cloud.creditsUsed) * GB)}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="text-sm text-muted-foreground">Largest file allowed</dt>
+                    <dd className="font-brand text-2xl font-semibold tabular-nums">{formatBytes(cloud.maxFileBytes)}</dd>
+                  </div>
+                </>
+              ) : null}
             </dl>
+
+            {cloud ? (
+              <p className="mt-5 rounded-lg bg-secondary p-3 text-sm text-muted-foreground">
+                {cloud.plan} plan: {cloud.creditsLimit} credits a month, shared by everything in the account. 1 credit is
+                1 GB stored, or 1 GB of files opened or downloaded, or 1,000 image changes, so the space left goes down
+                a little when files are viewed too. &ldquo;Whole account&rdquo; includes your other folders, not only
+                Syntior. Cloudinary updates these numbers about once a day (last update: {cloud.lastUpdated}).
+              </p>
+            ) : cloudinaryReady ? (
+              <p className="mt-5 text-sm text-warning">Cloudinary usage could not be loaded right now. Try again later.</p>
+            ) : null}
+
+            <h3 className="mt-8 font-brand text-base font-semibold">Files</h3>
+            <ClientFilesList
+              files={fileList.map((file) => ({
+                id: file.id,
+                messageId: file.message_id,
+                name: file.original_name,
+                size: formatBytes(file.bytes),
+                sender: file.sender,
+                received: formatDateTime(file.created_at),
+                viewable: viewableInBrowser(file.original_name),
+              }))}
+            />
           </AdminCard>
 
           <AdminCard aria-labelledby="backup-heading" className="p-6">

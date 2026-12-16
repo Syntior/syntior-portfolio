@@ -15,7 +15,7 @@ export function FaqList({ items }: { items: Faq[] }) {
     <div className="divide-y divide-border rounded-xl border border-border bg-card px-5">
       {items.map((item) => (
         <details key={item.id} name="faq" className="group">
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-md py-4 text-base font-medium hover:underline [&::-webkit-details-marker]:hidden">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-sm py-4 text-base font-medium hover:underline [&::-webkit-details-marker]:hidden">
             {item.question}
             <ChevronDown
               aria-hidden="true"

@@ -13,7 +13,7 @@ type FeatureCardProps = {
 /** Icon, title and one-line description. Used for benefits, expectations and services. */
 export function FeatureCard({ icon: Icon, title, description, href }: FeatureCardProps) {
   const card = (
-    <Card className="h-full flex-row items-start gap-4 p-5 transition-colors group-hover:border-primary/60 sm:flex-col sm:p-6">
+    <Card className="h-full flex-row items-start gap-4 p-6 transition-colors group-hover:ring-primary/40 sm:flex-col">
       <span
         aria-hidden="true"
         className="grid size-10 shrink-0 place-items-center rounded-lg border border-border bg-muted text-primary"
@@ -21,8 +21,8 @@ export function FeatureCard({ icon: Icon, title, description, href }: FeatureCar
         <Icon className="size-5" />
       </span>
       <div>
-        <h3 className="text-base font-semibold tracking-tight">{title}</h3>
-        <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+        <h3 className="font-brand text-lg font-semibold tracking-tight">{title}</h3>
+        <p className="mt-1.5 font-brand text-base leading-relaxed text-foreground/80">
           {description}
         </p>
         {href ? (

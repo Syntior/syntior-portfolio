@@ -66,7 +66,7 @@ export async function MessagesList({ basePath, source, query, status }: Messages
                         {message.name}
                       </span>
                       <span className="text-sm text-muted-foreground">{message.email}</span>
-                      <span className="rounded-md bg-secondary px-2 py-0.5 text-xs text-muted-foreground">
+                      <span className="rounded-sm bg-secondary px-2 py-0.5 text-xs text-muted-foreground">
                         {sourceLabel(message.source)}
                       </span>
                     </div>

@@ -246,7 +246,7 @@ export function InterviewPicker({ value, onChange, labelId }: Props) {
                           : { ...v, month: v.month - 1 },
                       )
                     }
-                    className="grid size-8 place-items-center rounded-md hover:bg-secondary disabled:opacity-30"
+                    className="grid size-8 place-items-center rounded-sm hover:bg-secondary disabled:opacity-30"
                   >
                     <ChevronLeft aria-hidden="true" className="size-4" />
                     <span className="sr-only">Previous month</span>
@@ -261,7 +261,7 @@ export function InterviewPicker({ value, onChange, labelId }: Props) {
                           : { ...v, month: v.month + 1 },
                       )
                     }
-                    className="grid size-8 place-items-center rounded-md hover:bg-secondary"
+                    className="grid size-8 place-items-center rounded-sm hover:bg-secondary"
                   >
                     <ChevronRight aria-hidden="true" className="size-4" />
                     <span className="sr-only">Next month</span>
@@ -294,7 +294,7 @@ export function InterviewPicker({ value, onChange, labelId }: Props) {
                         aria-pressed={selected}
                         aria-label={`${formatLongDate(key)}${isToday ? ", today" : ""}`}
                         className={cn(
-                          "grid h-8 place-items-center rounded-md text-sm tabular-nums transition-colors",
+                          "grid h-8 place-items-center rounded-sm text-sm tabular-nums transition-colors",
                           selected
                             ? "bg-primary font-semibold text-primary-foreground"
                             : isToday
@@ -336,7 +336,7 @@ export function InterviewPicker({ value, onChange, labelId }: Props) {
                       }}
                       aria-pressed={selected}
                       className={cn(
-                        "rounded-md border px-2 py-1.5 text-sm tabular-nums transition-colors",
+                        "rounded-sm border px-2 py-1.5 text-sm tabular-nums transition-colors",
                         selected
                           ? "border-primary bg-primary font-semibold text-primary-foreground"
                           : "border-border hover:border-primary/60 hover:bg-primary/5",
@@ -359,7 +359,7 @@ export function InterviewPicker({ value, onChange, labelId }: Props) {
                     setCustomTime(event.target.value);
                     if (event.target.value) setTime(event.target.value);
                   }}
-                  className="mt-1 h-9 w-full rounded-md border border-input bg-card px-2 text-sm text-foreground outline-none focus:border-ring focus:ring-3 focus:ring-ring/30"
+                  className="mt-1 h-9 w-full rounded-lg border border-input bg-card px-2 text-sm text-foreground outline-none focus:border-ring focus:ring-3 focus:ring-ring/30"
                 />
               </label>
             </div>

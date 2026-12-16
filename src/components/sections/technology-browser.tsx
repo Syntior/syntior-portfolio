@@ -85,7 +85,7 @@ export function TechnologyBrowser() {
             <button
               type="button"
               onClick={() => setQuery("")}
-              className="absolute top-1/2 right-3 grid size-8 -translate-y-1/2 place-items-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+              className="absolute top-1/2 right-3 grid size-8 -translate-y-1/2 place-items-center rounded-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
             >
               <X className="size-4" aria-hidden="true" />
               <span className="sr-only">Clear search</span>

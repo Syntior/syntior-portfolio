@@ -47,11 +47,11 @@ export function ProjectCard({ project }: { project: Project }) {
 
       <div className="flex flex-1 flex-col gap-4 p-5">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="rounded-md border border-border px-2 py-0.5 font-mono text-[0.6875rem] tracking-wide text-primary uppercase">
+          <span className="rounded-sm border border-border px-2 py-0.5 font-mono text-xs tracking-wide text-primary uppercase">
             {project.status}
           </span>
           {project.placeholder ? (
-            <span className="rounded-md border border-dashed border-border px-2 py-0.5 font-mono text-[0.6875rem] tracking-wide text-muted-foreground uppercase">
+            <span className="rounded-sm border border-dashed border-border px-2 py-0.5 font-mono text-xs tracking-wide text-muted-foreground uppercase">
               Placeholder
             </span>
           ) : null}
@@ -71,7 +71,7 @@ export function ProjectCard({ project }: { project: Project }) {
             {project.stack.map((tech) => (
               <li
                 key={tech}
-                className="rounded-md bg-muted px-2 py-1 font-mono text-xs text-muted-foreground"
+                className="rounded-sm bg-muted px-2 py-1 font-mono text-xs text-muted-foreground"
               >
                 {tech}
               </li>
