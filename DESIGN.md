@@ -255,6 +255,7 @@ is merged after it. Put both in a plain `className` string, or skip the color.
 | Site header, admin sidebar | `z-40` |
 | Menus, popovers, dialogs, sheets, chat | `z-50` |
 | Cookie banner | `z-[60]` |
+| Opening logo animation (`LogoSplash`) | `z-[90]` |
 | Skip link (and Sonner toasts, which manage their own) | `z-[100]` |
 
 ---
@@ -497,10 +498,15 @@ it ships:
 | Menus, popovers, small panels | 200ms (`duration-200`) | ease-out in, ease-in out |
 | Dialogs, sheets | 200–300ms | ease-out |
 | Scroll reveal (`Reveal`) | 500ms, 14px rise | built in |
+| Opening logo animation (`LogoSplash`) | 1.5s in all, including a 300ms fade | built in |
 
 - Scroll reveals: use `Reveal`. Stagger siblings with `delay` steps of
   0.05–0.1s, at most about 6 items. Above-the-fold content uses
   `immediate`.
+- Opening animation: `LogoSplash` stacks up the logo when someone opens the
+  site (owner decision, 2026-12-16). Once per browser tab, not on refresh,
+  not between pages, not in /admin, and not under reduced motion. Keep it
+  CSS only and never make it longer: people are waiting for the page.
 - Hover lift: at most `-translate-y-0.5` or `scale-105` on icons.
 - Looping animations (marquee, orbit, text flow, hero slides) are only for
   decoration, pause on hover where it makes sense, and **stop under

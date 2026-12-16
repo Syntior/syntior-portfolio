@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import { LogoSplash, splashScript } from "@/components/brand/logo-splash";
 import { MotionProvider } from "@/components/motion/motion-provider";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
@@ -89,8 +90,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       className={`${inter.variable} ${jetbrainsMono.variable} ${outfit.variable}`}
+      // splashScript may add data-splash to this element before React starts.
+      suppressHydrationWarning
     >
       <head>
+        <script dangerouslySetInnerHTML={{ __html: splashScript }} />
         <noscript>
           <style dangerouslySetInnerHTML={{ __html: noscriptStyles }} />
         </noscript>
@@ -102,6 +106,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
+        <LogoSplash />
         <MotionProvider>
           {/* The /admin panel has its own layout, so the site chrome hides there. */}
           <PublicOnly>
